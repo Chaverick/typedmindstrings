@@ -112,12 +112,12 @@ export function StartMenu({
               }}
               className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-left hover:bg-[#1545c2] hover:text-[#fffdf8] group transition-colors"
             >
-              <PixelIcon type={item.icon} size={20} className="shrink-0" />
+              <PixelIcon type={item.icon} size={24} className="shrink-0" />
               <div className="min-w-0 flex-1">
-                <div className="text-xs font-semibold leading-tight truncate">
+                <div className="text-[13px] font-semibold leading-tight truncate">
                   {item.label}
                 </div>
-                <div className="text-[10px] text-[#665c4f] group-hover:text-[#d5e5ff] truncate">
+                <div className="text-[11px] text-[#5c5246] group-hover:text-[#d5e5ff] truncate">
                   {item.sub}
                 </div>
               </div>

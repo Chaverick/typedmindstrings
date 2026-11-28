@@ -42,17 +42,17 @@ const DESKTOP_ICONS: DesktopIconConfig[] = [
   { id: "ic-projects", label: "Projects", appId: "projects", iconType: "folder", col: 0, row: 2 },
   { id: "ic-ai", label: "AI Lab", appId: "ai-lab", iconType: "ai-lab", col: 0, row: 3 },
   { id: "ic-workshop", label: "The Workshop", appId: "workshop", iconType: "workshop", col: 0, row: 4 },
-  { id: "ic-notepad", label: "Notepad", appId: "notepad", iconType: "notepad", col: 0, row: 5 },
 
   { id: "ic-ie", label: "Internet Explorer", appId: "ie-browser", iconType: "ie", col: 1, row: 0 },
   { id: "ic-linkedin", label: "LinkedIn", appId: "ie-browser", iconType: "linkedin", socialTab: "linkedin", col: 1, row: 1 },
   { id: "ic-twitter", label: "X / Twitter", appId: "ie-browser", iconType: "twitter", socialTab: "twitter", col: 1, row: 2 },
   { id: "ic-threads", label: "Threads", appId: "ie-browser", iconType: "threads", socialTab: "threads", col: 1, row: 3 },
   { id: "ic-instagram", label: "Instagram", appId: "ie-browser", iconType: "instagram", socialTab: "instagram", col: 1, row: 4 },
-  { id: "ic-contact", label: "Contact", appId: "contact", iconType: "contact", col: 1, row: 5 },
 
-  { id: "ic-terminal", label: "MS-DOS Prompt", appId: "terminal", iconType: "terminal", col: 2, row: 0 },
-  { id: "ic-recycle", label: "Recycle Bin", appId: "recycle-bin", iconType: "recycle", col: 2, row: 1 },
+  { id: "ic-notepad", label: "Notepad", appId: "notepad", iconType: "notepad", col: 2, row: 0 },
+  { id: "ic-contact", label: "Contact", appId: "contact", iconType: "contact", col: 2, row: 1 },
+  { id: "ic-terminal", label: "MS-DOS Prompt", appId: "terminal", iconType: "terminal", col: 2, row: 2 },
+  { id: "ic-recycle", label: "Recycle Bin", appId: "recycle-bin", iconType: "recycle", col: 2, row: 3 },
 ];
 
 const APP_ICON_MAP: Record<AppId, Parameters<typeof PixelIcon>[0]["type"]> = {
@@ -71,18 +71,18 @@ const APP_ICON_MAP: Record<AppId, Parameters<typeof PixelIcon>[0]["type"]> = {
 };
 
 const INITIAL_WINDOWS: WindowState[] = [
-  { id: "my-computer", title: "My Computer — Armaan Shahanshah", isOpen: true, isMinimized: false, isMaximized: false, zIndex: 12, x: 315, y: 36, width: 660, height: 565 },
-  { id: "work", title: "WORK.EXE — PM & Trust & Safety", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 260, y: 52, width: 700, height: 525 },
-  { id: "projects", title: "C:\\ARMAAN\\PROJECTS", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 290, y: 68, width: 700, height: 505 },
-  { id: "ai-lab", title: "AI Lab — Experiments & Vibe Coding", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 330, y: 46, width: 720, height: 540 },
-  { id: "workshop", title: "The Workshop — Hands-On Archive", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 300, y: 74, width: 680, height: 500 },
-  { id: "ie-browser", title: "Internet Explorer 98 — Social Portals", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 245, y: 42, width: 740, height: 570 },
-  { id: "notepad", title: "Notepad — MINDSTRINGS.TXT", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 350, y: 92, width: 660, height: 470 },
-  { id: "recycle-bin", title: "Recycle Bin — Lessons Learned", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 340, y: 102, width: 620, height: 465 },
-  { id: "contact", title: "Contact — Reach Armaan", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 370, y: 68, width: 600, height: 515 },
-  { id: "terminal", title: "MS-DOS Prompt — C:\\ARMAAN>", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 320, y: 112, width: 620, height: 420 },
-  { id: "display", title: "Display Properties — Desktop & Wallpaper", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 380, y: 76, width: 520, height: 520 },
-  { id: "photo-viewer", title: "Imaging — Archive Photo Viewer", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 355, y: 62, width: 640, height: 480 },
+  { id: "my-computer", title: "My Computer — Armaan Shahanshah", isOpen: true, isMinimized: false, isMaximized: false, zIndex: 12, x: 382, y: 36, width: 660, height: 565 },
+  { id: "work", title: "WORK.EXE — PM & Trust & Safety", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 320, y: 52, width: 700, height: 525 },
+  { id: "projects", title: "C:\\ARMAAN\\PROJECTS", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 340, y: 68, width: 700, height: 505 },
+  { id: "ai-lab", title: "AI Lab — Experiments & Vibe Coding", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 360, y: 46, width: 720, height: 540 },
+  { id: "workshop", title: "The Workshop — Hands-On Archive", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 350, y: 74, width: 680, height: 500 },
+  { id: "ie-browser", title: "Internet Explorer 98 — Social Portals", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 300, y: 42, width: 740, height: 570 },
+  { id: "notepad", title: "Notepad — MINDSTRINGS.TXT", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 375, y: 92, width: 660, height: 470 },
+  { id: "recycle-bin", title: "Recycle Bin — Lessons Learned", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 365, y: 102, width: 620, height: 465 },
+  { id: "contact", title: "Contact — Reach Armaan", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 390, y: 68, width: 600, height: 515 },
+  { id: "terminal", title: "MS-DOS Prompt — C:\\ARMAAN>", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 355, y: 112, width: 620, height: 420 },
+  { id: "display", title: "Display Properties — Desktop & Wallpaper", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 400, y: 76, width: 520, height: 520 },
+  { id: "photo-viewer", title: "Imaging — Archive Photo Viewer", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 375, y: 62, width: 640, height: 480 },
 ];
 
 const KONAMI = [
@@ -102,8 +102,8 @@ function getDefaultIconPositions(): Record<string, { x: number; y: number }> {
   const map: Record<string, { x: number; y: number }> = {};
   DESKTOP_ICONS.forEach((ic) => {
     map[ic.id] = {
-      x: 16 + ic.col * 96,
-      y: 16 + ic.row * 90,
+      x: 18 + ic.col * 116,
+      y: 18 + ic.row * 114,
     };
   });
   return map;
@@ -547,18 +547,18 @@ export function DesktopOS() {
         </div>
 
         {/* Desktop Icons: Free-Positioned Draggable on Desktop, Clean Grid on Mobile */}
-        <div className="md:hidden grid grid-cols-3 sm:grid-cols-4 gap-3 p-4 pb-20">
+        <div className="md:hidden grid grid-cols-3 sm:grid-cols-4 gap-3.5 p-4 pb-20">
           {DESKTOP_ICONS.map((icon) => (
             <button
               key={icon.id}
               type="button"
               onClick={() => openApp(icon.appId, icon.socialTab)}
-              className="flex flex-col items-center gap-1.5 p-2 rounded-none active:bg-[#1545c2]/30"
+              className="flex flex-col items-center gap-2 p-2 rounded-none active:bg-[#1545c2]/30"
             >
-              <div className="drop-shadow-[1px_2px_0_rgba(34,28,22,0.35)]">
-                <PixelIcon type={icon.iconType} size={38} />
+              <div className="drop-shadow-[2px_3px_0_rgba(34,28,22,0.38)]">
+                <PixelIcon type={icon.iconType} size={50} />
               </div>
-              <span className="font-mono-retro text-[11px] leading-tight text-center px-1.5 py-0.5 bg-[#ece5d8]/88 text-[#221c16] border border-[#7a7062]/45 shadow-sm">
+              <span className="text-[12.5px] font-semibold leading-tight text-center px-2 py-0.5 bg-[#fbf8f1]/95 text-[#1c1610] border border-[#5c5246]/70 shadow-[1px_2px_0_rgba(34,28,22,0.2)]">
                 {icon.label}
               </span>
             </button>
@@ -568,7 +568,7 @@ export function DesktopOS() {
         {/* Desktop Mode Icons (Draggable & Double-Clickable) */}
         <div className="hidden md:block">
           {DESKTOP_ICONS.map((icon) => {
-            const pos = iconPositions[icon.id] ?? { x: 16, y: 16 };
+            const pos = iconPositions[icon.id] ?? { x: 18, y: 18 };
             const isSelected = selectedIconId === icon.id;
             return (
               <button
@@ -582,20 +582,20 @@ export function DesktopOS() {
                 onKeyDown={(e) => {
                   if (e.key === "Enter") openApp(icon.appId, icon.socialTab);
                 }}
-                className="fixed z-[5] w-[86px] flex flex-col items-center gap-1 p-1 group focus:outline-none"
+                className="fixed z-[5] w-[108px] flex flex-col items-center gap-1.5 p-1 group focus:outline-none"
               >
                 <div
                   className={`transition-transform duration-100 group-hover:scale-105 ${
                     isSelected ? "brightness-95" : ""
-                  } drop-shadow-[1px_2px_0_rgba(34,28,22,0.38)]`}
+                  } drop-shadow-[2px_3px_0_rgba(34,28,22,0.42)]`}
                 >
-                  <PixelIcon type={icon.iconType} size={38} />
+                  <PixelIcon type={icon.iconType} size={54} />
                 </div>
                 <span
-                  className={`font-mono-retro text-[11px] leading-tight text-center px-1.5 py-[2px] max-w-full break-words ${
+                  className={`text-[13px] font-semibold tracking-[-0.01em] leading-snug text-center px-2 py-[3px] max-w-full break-words ${
                     isSelected
-                      ? "bg-[#1545c2] text-[#fffdf8] outline outline-1 outline-dotted outline-[#c5ff4a]"
-                      : "bg-[#f3ece0]/85 text-[#221c16] border border-[#7a7062]/35"
+                      ? "bg-[#1545c2] text-[#fffdf8] outline outline-1 outline-dotted outline-[#c5ff4a] shadow-[1px_2px_0_rgba(34,28,22,0.3)]"
+                      : "bg-[#fbf8f1]/95 text-[#1c1610] border border-[#5c5246]/70 shadow-[1px_2px_0_rgba(34,28,22,0.22)] group-hover:bg-[#fffdf8]"
                   }`}
                 >
                   {icon.label}
