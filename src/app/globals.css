@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+:root {
+  --win-bg: #e2dacd;
+  --win-surface: #ece5d8;
+  --win-inset: #fbf8f1;
+  --win-border-light: #fffdf8;
+  --win-border-mid: #c4baab;
+  --win-border-dark: #7a7062;
+  --win-border-deep: #2b241d;
+  --win-text: #221c16;
+  --win-muted: #665c4f;
+  --win-title-from: #0f38a8;
+  --win-title-to: #2d6ff5;
+  --win-title-inactive-from: #867d70;
+  --win-title-inactive-to: #a89f91;
+  --win-terra: #b85c38;
+  --win-acid: #c5ff4a;
+  --win-cyan: #1fc7ff;
+  --win-selection: #1545c2;
+}
+
+/* Custom crisp pixelated Windows 98 cursor */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #d6cbb9;
+  color: var(--win-text);
+  font-family: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, sans-serif;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='24' viewBox='0 0 20 24'%3E%3Cpath d='M1 1 L1 18 L5.5 14 L8.5 21 L11.5 19.6 L8.5 12.8 L14.5 12.8 Z' fill='%23fffdf8' stroke='%231b1611' stroke-width='1.5' stroke-linejoin='miter'/%3E%3C/svg%3E") 1 1, auto;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+a,
+button,
+[role="button"],
+.cursor-retro-pointer {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='24' viewBox='0 0 22 24'%3E%3Cpath d='M7 2 L7 11 L4.5 9.5 L2.5 11.5 L7.5 19 L16 19 L18 11 L15.5 9.5 L15.5 8 L13 7.5 L13 6.5 L10 6.5 L10 2 Z' fill='%23fffdf8' stroke='%231b1611' stroke-width='1.5' stroke-linejoin='miter'/%3E%3C/svg%3E") 7 2, pointer;
+}
+
+input,
+textarea {
+  user-select: text;
+  cursor: text;
+}
+
+.font-pixel {
+  font-family: var(--font-silkscreen), monospace;
+}
+
+.font-retro {
+  font-family: var(--font-vt323), monospace;
+}
+
+.font-mono-retro {
+  font-family: var(--font-ibm-plex-mono), monospace;
+}
+
+/* Authentic multi-layer Win98 tactile bevels */
+.win-raised {
+  background-color: var(--win-bg);
+  box-shadow:
+    inset 1px 1px 0 var(--win-border-light),
+    inset -1px -1px 0 var(--win-border-dark),
+    inset 2px 2px 0 #f4efe6,
+    inset -2px -2px 0 var(--win-border-mid),
+    0 1px 0 var(--win-border-deep),
+    1px 0 0 var(--win-border-deep),
+    1px 1px 0 var(--win-border-deep);
+}
+
+.win-window-frame {
+  background-color: var(--win-bg);
+  box-shadow:
+    inset 1px 1px 0 var(--win-border-light),
+    inset -1px -1px 0 var(--win-border-deep),
+    inset 2px 2px 0 #f5f0e7,
+    inset -2px -2px 0 var(--win-border-dark),
+    6px 8px 0 rgba(35, 28, 20, 0.22),
+    0 14px 36px rgba(35, 28, 20, 0.24);
+}
+
+.win-sunken {
+  background-color: var(--win-inset);
+  box-shadow:
+    inset 1px 1px 0 var(--win-border-dark),
+    inset -1px -1px 0 var(--win-border-light),
+    inset 2px 2px 0 var(--win-border-deep),
+    inset -2px -2px 0 var(--win-border-mid);
+}
+
+.win-sunken-soft {
+  background-color: var(--win-surface);
+  box-shadow:
+    inset 1px 1px 0 var(--win-border-dark),
+    inset -1px -1px 0 var(--win-border-light);
+}
+
+.win-btn {
+  background-color: var(--win-bg);
+  color: var(--win-text);
+  box-shadow:
+    inset 1px 1px 0 var(--win-border-light),
+    inset -1px -1px 0 var(--win-border-deep),
+    inset 2px 2px 0 #f6f1e8,
+    inset -2px -2px 0 var(--win-border-dark);
+  transition: background-color 0.08s ease;
+}
+
+.win-btn:hover {
+  background-color: #ebe4d7;
+}
+
+.win-btn:active,
+.win-btn-pressed {
+  background-color: #d8cfc0;
+  box-shadow:
+    inset 1px 1px 0 var(--win-border-deep),
+    inset -1px -1px 0 var(--win-border-light),
+    inset 2px 2px 0 var(--win-border-dark);
+  transform: translate(1px, 1px);
+}
+
+.win-titlebar-active {
+  background: linear-gradient(90deg, var(--win-title-from) 0%, var(--win-title-to) 75%, #4a8eff 100%);
+  color: #fffdf8;
+}
+
+.win-titlebar-inactive {
+  background: linear-gradient(90deg, var(--win-title-inactive-from) 0%, var(--win-title-inactive-to) 100%);
+  color: #e9e2d6;
+}
+
+/* Custom Wallpapers */
+.wallpaper-warm-archive {
+  background-color: #ddd4c3;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 250, 240, 0.65) 0%, transparent 55%),
+    radial-gradient(circle at 82% 78%, rgba(184, 92, 56, 0.16) 0%, transparent 50%),
+    radial-gradient(rgba(43, 36, 29, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 16px 16px;
+}
+
+.wallpaper-classic-teal {
+  background-color: #2f6c6c;
+  background-image:
+    radial-gradient(circle at 75% 25%, rgba(226, 218, 205, 0.16) 0%, transparent 55%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 2px,
+      transparent 2px,
+      transparent 4px
+    );
+}
+
+.wallpaper-cobalt-dusk {
+  background:
+    radial-gradient(circle at 80% 18%, rgba(31, 199, 255, 0.35) 0%, transparent 40%),
+    radial-gradient(circle at 18% 82%, rgba(184, 92, 56, 0.45) 0%, transparent 50%),
+    linear-gradient(155deg, #16306b 0%, #375792 42%, #c9a788 78%, #e4d4be 100%);
+}
+
+/* Subtle CRT scanline & warm tube overlay */
+.crt-overlay {
+  pointer-events: none;
+  background:
+    linear-gradient(
+      rgba(18, 16, 14, 0) 50%,
+      rgba(18, 16, 14, 0.045) 50%
+    ),
+    radial-gradient(circle at center, transparent 62%, rgba(32, 24, 16, 0.22) 100%);
+  background-size: 100% 3px, 100% 100%;
+}
+
+/* Retro chunky scrollbars */
+.win-scroll::-webkit-scrollbar {
+  width: 15px;
+  height: 15px;
+}
+
+.win-scroll::-webkit-scrollbar-track {
+  background: repeating-conic-gradient(#e9e2d5 0% 25%, #d6cdc0 0% 50%) 50% / 4px 4px;
+}
+
+.win-scroll::-webkit-scrollbar-thumb {
+  background: var(--win-bg);
+  box-shadow:
+    inset 1px 1px 0 var(--win-border-light),
+    inset -1px -1px 0 var(--win-border-deep),
+    inset 2px 2px 0 #f4efe6,
+    inset -2px -2px 0 var(--win-border-dark);
+}
+
+/* Text selectable inside window content */
+.selectable-text {
+  user-select: text;
+}
