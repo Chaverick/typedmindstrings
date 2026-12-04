@@ -179,8 +179,8 @@ export function TerminalWindow({
   };
 
   return (
-    <div className="win-sunken flex-1 min-h-0 bg-[#141210] text-[#e2dacd] font-mono-retro text-xs p-3 flex flex-col overflow-hidden selectable-text">
-      <div className="flex-1 overflow-y-auto win-scroll space-y-0.5 pr-1">
+    <div className="win-sunken flex-1 min-h-0 bg-[#141210] text-[#e6dfd2] font-mono-retro text-[14px] p-4 flex flex-col overflow-hidden selectable-text">
+      <div className="flex-1 overflow-y-auto win-scroll space-y-1 pr-1">
         {lines.map((line, idx) => (
           <div
             key={idx}
@@ -189,7 +189,7 @@ export function TerminalWindow({
                 ? "text-[#c5ff4a]"
                 : line.type === "cmd"
                 ? "text-[#1fc7ff]"
-                : "text-[#ddd4c5]"
+                : "text-[#e2dacd]"
             }`}
           >
             {line.text || "\u00A0"}
@@ -198,8 +198,8 @@ export function TerminalWindow({
         <div ref={bottomRef} />
       </div>
 
-      <div className="flex items-center gap-1.5 pt-2 border-t border-[#2d2720] mt-2">
-        <span className="text-[#c5ff4a] shrink-0">C:\ARMAAN&gt;</span>
+      <div className="flex items-center gap-2 pt-3 border-t border-[#2d2720] mt-2">
+        <span className="text-[#c5ff4a] font-semibold shrink-0">C:\ARMAAN&gt;</span>
         <input
           type="text"
           value={input}
@@ -207,8 +207,8 @@ export function TerminalWindow({
           onKeyDown={handleKeyDown}
           autoFocus
           aria-label="MS-DOS Command Input"
-          placeholder="type help..."
-          className="flex-1 bg-transparent text-[#fffdf8] outline-none font-mono-retro text-xs placeholder:text-[#665c4f]"
+          placeholder="type help, whoami, open ai, or bsod..."
+          className="flex-1 bg-transparent text-[#fffefb] outline-none font-mono-retro text-[14px] placeholder:text-[#786e60]"
         />
       </div>
     </div>

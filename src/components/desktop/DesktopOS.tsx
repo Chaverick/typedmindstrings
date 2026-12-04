@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   PROFILE,
+  SOCIAL_PROFILES,
   SYSTEM_NOTIFICATIONS,
   type SocialProfile,
 } from "@/data/profile";
@@ -36,23 +37,26 @@ import {
   PhotoViewerWindow,
 } from "@/components/windows/DisplayAndPhotoWindows";
 
-const DESKTOP_ICONS: DesktopIconConfig[] = [
+const PRIMARY_ICONS: DesktopIconConfig[] = [
   { id: "ic-computer", label: "My Computer", appId: "my-computer", iconType: "computer", col: 0, row: 0 },
-  { id: "ic-work", label: "WORK.EXE", appId: "work", iconType: "work", col: 0, row: 1 },
-  { id: "ic-projects", label: "Projects", appId: "projects", iconType: "folder", col: 0, row: 2 },
-  { id: "ic-ai", label: "AI Lab", appId: "ai-lab", iconType: "ai-lab", col: 0, row: 3 },
-  { id: "ic-workshop", label: "The Workshop", appId: "workshop", iconType: "workshop", col: 0, row: 4 },
+  { id: "ic-work", label: "WORK.EXE", appId: "work", iconType: "work", col: 1, row: 0 },
+  { id: "ic-projects", label: "Projects", appId: "projects", iconType: "folder", col: 0, row: 1 },
+  { id: "ic-ai", label: "AI Lab", appId: "ai-lab", iconType: "ai-lab", col: 1, row: 1 },
+  { id: "ic-workshop", label: "Workshop", appId: "workshop", iconType: "workshop", col: 0, row: 2 },
+  { id: "ic-notepad", label: "Notepad", appId: "notepad", iconType: "notepad", col: 1, row: 2 },
+];
 
-  { id: "ic-ie", label: "Internet Explorer", appId: "ie-browser", iconType: "ie", col: 1, row: 0 },
-  { id: "ic-linkedin", label: "LinkedIn", appId: "ie-browser", iconType: "linkedin", socialTab: "linkedin", col: 1, row: 1 },
-  { id: "ic-twitter", label: "X / Twitter", appId: "ie-browser", iconType: "twitter", socialTab: "twitter", col: 1, row: 2 },
-  { id: "ic-threads", label: "Threads", appId: "ie-browser", iconType: "threads", socialTab: "threads", col: 1, row: 3 },
-  { id: "ic-instagram", label: "Instagram", appId: "ie-browser", iconType: "instagram", socialTab: "instagram", col: 1, row: 4 },
+const SOCIAL_ICONS: DesktopIconConfig[] = [
+  { id: "ic-linkedin", label: "LinkedIn", appId: "ie-browser", iconType: "linkedin", socialTab: "linkedin", col: 0, row: 0 },
+  { id: "ic-twitter", label: "X / Twitter", appId: "ie-browser", iconType: "twitter", socialTab: "twitter", col: 1, row: 0 },
+  { id: "ic-threads", label: "Threads", appId: "ie-browser", iconType: "threads", socialTab: "threads", col: 0, row: 1 },
+  { id: "ic-instagram", label: "Instagram", appId: "ie-browser", iconType: "instagram", socialTab: "instagram", col: 1, row: 1 },
+];
 
-  { id: "ic-notepad", label: "Notepad", appId: "notepad", iconType: "notepad", col: 2, row: 0 },
-  { id: "ic-contact", label: "Contact", appId: "contact", iconType: "contact", col: 2, row: 1 },
-  { id: "ic-terminal", label: "MS-DOS Prompt", appId: "terminal", iconType: "terminal", col: 2, row: 2 },
-  { id: "ic-recycle", label: "Recycle Bin", appId: "recycle-bin", iconType: "recycle", col: 2, row: 3 },
+const UTILITY_ICONS: DesktopIconConfig[] = [
+  { id: "ic-contact", label: "Contact", appId: "contact", iconType: "contact", col: 0, row: 0 },
+  { id: "ic-terminal", label: "MS-DOS", appId: "terminal", iconType: "terminal", col: 1, row: 0 },
+  { id: "ic-recycle", label: "Recycle", appId: "recycle-bin", iconType: "recycle", col: 2, row: 0 },
 ];
 
 const APP_ICON_MAP: Record<AppId, Parameters<typeof PixelIcon>[0]["type"]> = {
@@ -71,18 +75,18 @@ const APP_ICON_MAP: Record<AppId, Parameters<typeof PixelIcon>[0]["type"]> = {
 };
 
 const INITIAL_WINDOWS: WindowState[] = [
-  { id: "my-computer", title: "My Computer — Armaan Shahanshah", isOpen: true, isMinimized: false, isMaximized: false, zIndex: 12, x: 382, y: 36, width: 660, height: 565 },
-  { id: "work", title: "WORK.EXE — PM & Trust & Safety", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 320, y: 52, width: 700, height: 525 },
-  { id: "projects", title: "C:\\ARMAAN\\PROJECTS", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 340, y: 68, width: 700, height: 505 },
-  { id: "ai-lab", title: "AI Lab — Experiments & Vibe Coding", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 360, y: 46, width: 720, height: 540 },
-  { id: "workshop", title: "The Workshop — Hands-On Archive", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 350, y: 74, width: 680, height: 500 },
-  { id: "ie-browser", title: "Internet Explorer 98 — Social Portals", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 300, y: 42, width: 740, height: 570 },
-  { id: "notepad", title: "Notepad — MINDSTRINGS.TXT", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 375, y: 92, width: 660, height: 470 },
-  { id: "recycle-bin", title: "Recycle Bin — Lessons Learned", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 365, y: 102, width: 620, height: 465 },
-  { id: "contact", title: "Contact — Reach Armaan", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 390, y: 68, width: 600, height: 515 },
-  { id: "terminal", title: "MS-DOS Prompt — C:\\ARMAAN>", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 355, y: 112, width: 620, height: 420 },
-  { id: "display", title: "Display Properties — Desktop & Wallpaper", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 400, y: 76, width: 520, height: 520 },
-  { id: "photo-viewer", title: "Imaging — Archive Photo Viewer", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 375, y: 62, width: 640, height: 480 },
+  { id: "my-computer", title: "My Computer — Armaan Shahanshah", isOpen: true, isMinimized: false, isMaximized: false, zIndex: 12, x: 328, y: 28, width: 760, height: 675 },
+  { id: "work", title: "WORK.EXE — PM & Trust & Safety", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 310, y: 36, width: 790, height: 635 },
+  { id: "projects", title: "C:\\ARMAAN\\PROJECTS", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 325, y: 44, width: 790, height: 615 },
+  { id: "ai-lab", title: "AI Lab — Experiments & Vibe Coding", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 320, y: 34, width: 810, height: 650 },
+  { id: "workshop", title: "The Workshop — Hands-On Archive", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 330, y: 48, width: 780, height: 610 },
+  { id: "ie-browser", title: "Internet Explorer 98 — Social Portals", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 300, y: 34, width: 800, height: 645 },
+  { id: "notepad", title: "Notepad — MINDSTRINGS.TXT", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 340, y: 54, width: 760, height: 590 },
+  { id: "recycle-bin", title: "Recycle Bin — Lessons Learned", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 350, y: 60, width: 720, height: 575 },
+  { id: "contact", title: "Contact — Reach Armaan", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 355, y: 42, width: 700, height: 620 },
+  { id: "terminal", title: "MS-DOS Prompt — C:\\ARMAAN>", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 340, y: 68, width: 720, height: 500 },
+  { id: "display", title: "Display Properties — Desktop & Wallpaper", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 380, y: 48, width: 620, height: 600 },
+  { id: "photo-viewer", title: "Imaging — Archive Photo Viewer", isOpen: false, isMinimized: false, isMaximized: false, zIndex: 10, x: 345, y: 44, width: 740, height: 580 },
 ];
 
 const KONAMI = [
@@ -98,31 +102,16 @@ const KONAMI = [
   "a",
 ];
 
-function getDefaultIconPositions(): Record<string, { x: number; y: number }> {
-  const map: Record<string, { x: number; y: number }> = {};
-  DESKTOP_ICONS.forEach((ic) => {
-    map[ic.id] = {
-      x: 18 + ic.col * 116,
-      y: 18 + ic.row * 114,
-    };
-  });
-  return map;
-}
-
 export function DesktopOS() {
   const [booting, setBooting] = useState(true);
   const [windows, setWindows] = useState<WindowState[]>(INITIAL_WINDOWS);
   const [topZ, setTopZ] = useState(20);
   const [activeWindowId, setActiveWindowId] = useState<AppId | null>("my-computer");
-  const [selectedIconId, setSelectedIconId] = useState<string | null>(null);
-  const [iconPositions, setIconPositions] = useState<Record<string, { x: number; y: number }>>(
-    getDefaultIconPositions
-  );
   const [startOpen, setStartOpen] = useState(false);
   const [ieTab, setIeTab] = useState<SocialProfile["id"]>("linkedin");
   const [wallpaperId, setWallpaperId] = useState<string>("sf-y2k");
   const [customWallpaperUrl, setCustomWallpaperUrl] = useState<string | null>(null);
-  const [crtEnabled, setCrtEnabled] = useState(true);
+  const [crtEnabled, setCrtEnabled] = useState(false);
   const [soundMuted, setSoundMuted] = useState(false);
   const [showArtifacts, setShowArtifacts] = useState(true);
   const [showStickyNote, setShowStickyNote] = useState(true);
@@ -132,17 +121,9 @@ export function DesktopOS() {
   const [toastIndex, setToastIndex] = useState<number | null>(null);
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number } | null>(null);
 
-  const iconDragRef = useRef<{
-    id: string;
-    startX: number;
-    startY: number;
-    origX: number;
-    origY: number;
-    moved: boolean;
-  } | null>(null);
   const konamiBuffer = useRef<string[]>([]);
 
-  // Skip boot on repeat visits in the same session, and clamp initial window on small screens
+  // Adapt initial window placement cleanly to screen size (and show Pocket Home Screen on mobile)
   useEffect(() => {
     try {
       if (sessionStorage.getItem("typedmindstrings_booted") === "1") {
@@ -152,27 +133,49 @@ export function DesktopOS() {
       // ignore
     }
 
-    // Center welcome window nicely on current viewport
     if (typeof window !== "undefined") {
       const vw = window.innerWidth;
-      if (vw < 1100 && vw >= 768) {
+      const vh = window.innerHeight;
+      if (vw < 768) {
+        // Mobile: start on spacious Pocket Desktop home instead of immediately covering screen
+        setWindows((prev) =>
+          prev.map((w) => (w.id === "my-computer" ? { ...w, isOpen: false } : w))
+        );
+        setActiveWindowId(null);
+      } else {
+        // Desktop: size and position My Computer comfortably between left rail and right showcase
+        const hasRightCol = vw >= 1360;
+        const leftRailWidth = 324;
+        const rightRailWidth = hasRightCol ? 332 : 24;
+        const availW = vw - leftRailWidth - rightRailWidth;
+        const targetW = Math.min(768, Math.max(580, availW - 24));
+        const targetH = Math.min(755, Math.max(560, vh - 96));
+        const targetX = leftRailWidth + Math.max(12, Math.floor((availW - targetW) / 2));
+        const targetY = Math.max(18, Math.min(28, Math.floor((vh - 56 - targetH) / 2)));
+
         setWindows((prev) =>
           prev.map((w) =>
             w.id === "my-computer"
-              ? { ...w, x: Math.max(120, Math.floor((vw - w.width) / 2)), y: 36 }
-              : w
+              ? { ...w, x: targetX, y: targetY, width: targetW, height: targetH }
+              : {
+                  ...w,
+                  width: Math.min(w.width, vw - 60),
+                  height: Math.min(w.height, vh - 96),
+                }
           )
         );
       }
     }
   }, []);
 
-  // Gentle notification toast after desktop opens
+  // Gentle notification balloon on desktop
   useEffect(() => {
     if (booting) return;
     const t = setTimeout(() => {
-      setToastIndex(0);
-    }, 3800);
+      if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+        setToastIndex(0);
+      }
+    }, 5500);
     return () => clearTimeout(t);
   }, [booting]);
 
@@ -196,7 +199,7 @@ export function DesktopOS() {
     };
   }, [booting, screensaverActive, bsodActive]);
 
-  // Konami Code Easter Egg + Escape to close BSOD/menus
+  // Konami Code + Escape handler
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (bsodActive) {
@@ -235,58 +238,55 @@ export function DesktopOS() {
     retroSound.play("startup");
   }, []);
 
-  const focusWindow = useCallback(
-    (id: AppId) => {
-      setTopZ((z) => {
-        const nextZ = z + 1;
-        setWindows((prev) =>
-          prev.map((w) =>
-            w.id === id ? { ...w, isMinimized: false, zIndex: nextZ } : w
-          )
-        );
-        return nextZ;
-      });
-      setActiveWindowId(id);
-      setStartOpen(false);
-      setContextMenu(null);
-    },
-    []
-  );
+  const focusWindow = useCallback((id: AppId) => {
+    setTopZ((z) => {
+      const nextZ = z + 1;
+      setWindows((prev) =>
+        prev.map((w) =>
+          w.id === id ? { ...w, isMinimized: false, zIndex: nextZ } : w
+        )
+      );
+      return nextZ;
+    });
+    setActiveWindowId(id);
+    setStartOpen(false);
+    setContextMenu(null);
+  }, []);
 
-  const openApp = useCallback(
-    (id: AppId, socialTab?: SocialProfile["id"]) => {
-      retroSound.play("open");
-      if (id === "ie-browser" && socialTab) {
-        setIeTab(socialTab);
-      }
-      setTopZ((z) => {
-        const nextZ = z + 1;
-        setWindows((prev) =>
-          prev.map((w) => {
-            if (w.id !== id) return w;
-            // Clamp inside current viewport so it's always reachable
-            const vw = typeof window !== "undefined" ? window.innerWidth : 1280;
-            const vh = typeof window !== "undefined" ? window.innerHeight : 800;
-            const safeX = Math.max(16, Math.min(w.x, vw - w.width - 16));
-            const safeY = Math.max(12, Math.min(w.y, vh - w.height - 54));
-            return {
-              ...w,
-              isOpen: true,
-              isMinimized: false,
-              zIndex: nextZ,
-              x: safeX,
-              y: safeY,
-            };
-          })
-        );
-        return nextZ;
-      });
-      setActiveWindowId(id);
-      setStartOpen(false);
-      setContextMenu(null);
-    },
-    []
-  );
+  const openApp = useCallback((id: AppId, socialTab?: SocialProfile["id"]) => {
+    retroSound.play("open");
+    if (id === "ie-browser" && socialTab) {
+      setIeTab(socialTab);
+    }
+    setTopZ((z) => {
+      const nextZ = z + 1;
+      setWindows((prev) =>
+        prev.map((w) => {
+          if (w.id !== id) return w;
+          const vw = typeof window !== "undefined" ? window.innerWidth : 1440;
+          const vh = typeof window !== "undefined" ? window.innerHeight : 900;
+          const clampedW = Math.min(w.width, vw - 36);
+          const clampedH = Math.min(w.height, vh - 88);
+          const safeX = Math.max(18, Math.min(w.x, vw - clampedW - 18));
+          const safeY = Math.max(18, Math.min(w.y, vh - clampedH - 68));
+          return {
+            ...w,
+            isOpen: true,
+            isMinimized: false,
+            zIndex: nextZ,
+            width: clampedW,
+            height: clampedH,
+            x: safeX,
+            y: safeY,
+          };
+        })
+      );
+      return nextZ;
+    });
+    setActiveWindowId(id);
+    setStartOpen(false);
+    setContextMenu(null);
+  }, []);
 
   const closeWindow = useCallback((id: AppId) => {
     retroSound.play("close");
@@ -333,67 +333,13 @@ export function DesktopOS() {
     if (!next) retroSound.play("notify");
   };
 
-  const handleIconPointerDown = (
-    e: React.PointerEvent<HTMLButtonElement>,
-    icon: DesktopIconConfig
-  ) => {
-    setSelectedIconId(icon.id);
-    setStartOpen(false);
-    setContextMenu(null);
-
-    if (window.innerWidth < 768) return;
-    const pos = iconPositions[icon.id] ?? { x: 16, y: 16 };
-    e.currentTarget.setPointerCapture(e.pointerId);
-    iconDragRef.current = {
-      id: icon.id,
-      startX: e.clientX,
-      startY: e.clientY,
-      origX: pos.x,
-      origY: pos.y,
-      moved: false,
-    };
-  };
-
-  const handleIconPointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
-    const drag = iconDragRef.current;
-    if (!drag) return;
-    const dx = e.clientX - drag.startX;
-    const dy = e.clientY - drag.startY;
-    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
-      drag.moved = true;
-      const nextX = Math.max(8, Math.min(window.innerWidth - 96, drag.origX + dx));
-      const nextY = Math.max(8, Math.min(window.innerHeight - 125, drag.origY + dy));
-      setIconPositions((prev) => ({
-        ...prev,
-        [drag.id]: { x: nextX, y: nextY },
-      }));
-    }
-  };
-
-  const handleIconPointerUp = (
-    e: React.PointerEvent<HTMLButtonElement>,
-    icon: DesktopIconConfig
-  ) => {
-    if (iconDragRef.current) {
-      try {
-        e.currentTarget.releasePointerCapture(e.pointerId);
-      } catch {
-        // ignore
-      }
-      iconDragRef.current = null;
-    } else if (window.innerWidth < 768) {
-      // Touch / mobile: single tap opens immediately
-      openApp(icon.appId, icon.socialTab);
-    }
-  };
-
   const handleDesktopContextMenu = (e: React.MouseEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest("section, button, footer")) return;
+    if ((e.target as HTMLElement).closest("section, button, footer, a")) return;
     e.preventDefault();
     setStartOpen(false);
     setContextMenu({
-      x: Math.min(e.clientX, window.innerWidth - 210),
-      y: Math.min(e.clientY, window.innerHeight - 210),
+      x: Math.min(e.clientX, window.innerWidth - 230),
+      y: Math.min(e.clientY, window.innerHeight - 230),
     });
   };
 
@@ -458,7 +404,7 @@ export function DesktopOS() {
       case "my-computer":
         return (
           <MyComputerWindow
-            onOpenApp={(target) => openApp(target)}
+            onOpenApp={(target, socialTab) => openApp(target, socialTab)}
             onTriggerError={triggerDiagnosticsError}
           />
         );
@@ -516,12 +462,18 @@ export function DesktopOS() {
     }
   };
 
+  const isAppActive = (icon: DesktopIconConfig) => {
+    if (icon.appId === "ie-browser" && icon.socialTab) {
+      return activeWindowId === "ie-browser" && ieTab === icon.socialTab;
+    }
+    return activeWindowId === icon.appId;
+  };
+
   return (
     <div
       onContextMenu={handleDesktopContextMenu}
       onPointerDown={(e) => {
         if ((e.target as HTMLElement).dataset.desktopCanvas === "true") {
-          setSelectedIconId(null);
           setStartOpen(false);
           setContextMenu(null);
         }
@@ -534,162 +486,311 @@ export function DesktopOS() {
       {/* Desktop Canvas */}
       <main
         data-desktop-canvas="true"
-        className="relative w-full h-[calc(100dvh-42px)] overflow-y-auto md:overflow-hidden"
+        className="relative w-full h-[calc(100dvh-56px)] overflow-y-auto md:overflow-hidden"
       >
-        {/* Subtle Y2K Desktop Watermark (Bottom Right above Taskbar) */}
-        <div className="hidden lg:block fixed right-4 bottom-14 z-[1] text-right pointer-events-none select-none bg-[#ece5d8]/88 px-2.5 py-1 border border-[#7a7062]/55 shadow-sm">
-          <div className="font-pixel text-[10px] text-[#1038a8]">
-            {PROFILE.osName}
-          </div>
-          <div className="font-mono-retro text-[10px] text-[#3a322a] mt-0.5">
-            Right-click desktop for wallpapers · Double-click icons
-          </div>
-        </div>
-
-        {/* Desktop Icons: Free-Positioned Draggable on Desktop, Clean Grid on Mobile */}
-        <div className="md:hidden grid grid-cols-3 sm:grid-cols-4 gap-3.5 p-4 pb-20">
-          {DESKTOP_ICONS.map((icon) => (
-            <button
-              key={icon.id}
-              type="button"
-              onClick={() => openApp(icon.appId, icon.socialTab)}
-              className="flex flex-col items-center gap-2 p-2 rounded-none active:bg-[#1545c2]/30"
-            >
-              <div className="drop-shadow-[2px_3px_0_rgba(34,28,22,0.38)]">
-                <PixelIcon type={icon.iconType} size={50} />
-              </div>
-              <span className="text-[12.5px] font-semibold leading-tight text-center px-2 py-0.5 bg-[#fbf8f1]/95 text-[#1c1610] border border-[#5c5246]/70 shadow-[1px_2px_0_rgba(34,28,22,0.2)]">
-                {icon.label}
+        {/* ================= MOBILE POCKET OS HOME SCREEN (<768px) ================= */}
+        <div className="md:hidden p-4 pb-10 space-y-5">
+          {/* Mobile Welcome Card */}
+          <div className="win-window-frame p-4 bg-[#f5efe4] space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-pixel text-[11px] px-2 py-0.5 bg-[#113cb0] text-[#c5ff4a]">
+                ARMAAN&apos;S COMPUTER
               </span>
-            </button>
-          ))}
-        </div>
+              <span className="font-mono-retro text-[12px] text-[#5c5246]">San Francisco</span>
+            </div>
+            <div>
+              <h1 className="font-pixel text-xl text-[#1e1812]">{PROFILE.name}</h1>
+              <p className="text-[14px] font-semibold text-[#b85c38] mt-0.5">{PROFILE.role}</p>
+            </div>
+            <p className="text-[14.5px] text-[#3a322a] leading-relaxed">
+              {PROFILE.startMenuBlurb}
+            </p>
+            <div className="flex flex-wrap gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => openApp("my-computer")}
+                className="win-btn-primary px-4 py-2 text-[13.5px] font-semibold"
+              >
+                Open Full Bio →
+              </button>
+              <a
+                href={PROFILE.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="win-btn px-4 py-2 text-[13.5px] font-semibold text-[#113cb0]"
+              >
+                📅 Book Time ↗
+              </a>
+            </div>
+          </div>
 
-        {/* Desktop Mode Icons (Draggable & Double-Clickable) */}
-        <div className="hidden md:block">
-          {DESKTOP_ICONS.map((icon) => {
-            const pos = iconPositions[icon.id] ?? { x: 18, y: 18 };
-            const isSelected = selectedIconId === icon.id;
-            return (
+          {/* Mobile Primary Apps Grid */}
+          <div className="space-y-2.5">
+            <div className="font-pixel text-[11px] uppercase tracking-wider px-2 py-1 inline-block bg-[#fdfbf6]/90 border border-[#7d7365] text-[#1e1812]">
+              01 // Explore
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              {PRIMARY_ICONS.map((icon) => (
+                <button
+                  key={icon.id}
+                  type="button"
+                  onClick={() => openApp(icon.appId, icon.socialTab)}
+                  className="win-btn p-3.5 flex items-center gap-3 text-left"
+                >
+                  <PixelIcon type={icon.iconType} size={38} className="shrink-0" />
+                  <span className="text-[14.5px] font-bold text-[#1e1812] leading-tight">
+                    {icon.label}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Mobile Socials Grid */}
+          <div className="space-y-2.5">
+            <div className="font-pixel text-[11px] uppercase tracking-wider px-2 py-1 inline-block bg-[#fdfbf6]/90 border border-[#7d7365] text-[#1e1812]">
+              02 // Social Profiles
+            </div>
+            <div className="grid grid-cols-2 gap-2.5">
+              {SOCIAL_ICONS.map((icon) => (
+                <button
+                  key={icon.id}
+                  type="button"
+                  onClick={() => openApp(icon.appId, icon.socialTab)}
+                  className="win-btn p-3 flex items-center gap-2.5 text-left"
+                >
+                  <PixelIcon type={icon.iconType} size={30} className="shrink-0" />
+                  <span className="text-[14px] font-semibold text-[#1e1812]">{icon.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Mobile Utilities */}
+          <div className="grid grid-cols-3 gap-2.5">
+            {UTILITY_ICONS.map((icon) => (
               <button
                 key={icon.id}
                 type="button"
-                style={{ left: pos.x, top: pos.y }}
-                onPointerDown={(e) => handleIconPointerDown(e, icon)}
-                onPointerMove={handleIconPointerMove}
-                onPointerUp={(e) => handleIconPointerUp(e, icon)}
-                onDoubleClick={() => openApp(icon.appId, icon.socialTab)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") openApp(icon.appId, icon.socialTab);
-                }}
-                className="fixed z-[5] w-[108px] flex flex-col items-center gap-1.5 p-1 group focus:outline-none"
+                onClick={() => openApp(icon.appId)}
+                className="win-btn p-3 flex flex-col items-center gap-1.5 text-center"
               >
-                <div
-                  className={`transition-transform duration-100 group-hover:scale-105 ${
-                    isSelected ? "brightness-95" : ""
-                  } drop-shadow-[2px_3px_0_rgba(34,28,22,0.42)]`}
-                >
-                  <PixelIcon type={icon.iconType} size={54} />
-                </div>
-                <span
-                  className={`text-[13px] font-semibold tracking-[-0.01em] leading-snug text-center px-2 py-[3px] max-w-full break-words ${
-                    isSelected
-                      ? "bg-[#1545c2] text-[#fffdf8] outline outline-1 outline-dotted outline-[#c5ff4a] shadow-[1px_2px_0_rgba(34,28,22,0.3)]"
-                      : "bg-[#fbf8f1]/95 text-[#1c1610] border border-[#5c5246]/70 shadow-[1px_2px_0_rgba(34,28,22,0.22)] group-hover:bg-[#fffdf8]"
-                  }`}
-                >
-                  {icon.label}
-                </span>
+                <PixelIcon type={icon.iconType} size={32} />
+                <span className="text-[13px] font-semibold text-[#1e1812]">{icon.label}</span>
               </button>
-            );
-          })}
+            ))}
+          </div>
         </div>
 
-        {/* Floating Desktop Archive Artifacts (Desktop only so mobile stays clean) */}
+        {/* ================= DESKTOP LEFT EXPLORER DOCK (>=768px) ================= */}
+        <aside
+          aria-label="Desktop Applications"
+          className="hidden md:flex fixed left-5 top-5 bottom-[72px] z-[5] w-[294px] flex-col gap-4 overflow-y-auto win-scroll pr-1"
+        >
+          {/* Section 1: Core Worlds */}
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#1e1812]/85 text-[#f3ede2] font-pixel text-[10.5px] tracking-wider">
+              <span className="text-[#c5ff4a]">01</span>
+              <span>EXPLORE</span>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5">
+              {PRIMARY_ICONS.map((icon) => {
+                const active = isAppActive(icon);
+                return (
+                  <button
+                    key={icon.id}
+                    type="button"
+                    onClick={() => openApp(icon.appId, icon.socialTab)}
+                    className={`group p-3 flex flex-col items-center justify-center gap-2 text-center transition-all duration-150 ${
+                      active
+                        ? "win-btn-primary"
+                        : "win-btn bg-[#faf6ee]/95 hover:-translate-y-0.5 hover:border-[#113cb0]"
+                    }`}
+                  >
+                    <div className="transition-transform duration-150 group-hover:scale-110">
+                      <PixelIcon type={icon.iconType} size={46} />
+                    </div>
+                    <span className="text-[13.5px] font-bold leading-tight">
+                      {icon.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Section 2: Social Profiles */}
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#1e1812]/85 text-[#f3ede2] font-pixel text-[10.5px] tracking-wider">
+              <span className="text-[#1fc7ff]">02</span>
+              <span>SOCIALS</span>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {SOCIAL_ICONS.map((icon) => {
+                const active = isAppActive(icon);
+                return (
+                  <button
+                    key={icon.id}
+                    type="button"
+                    onClick={() => openApp(icon.appId, icon.socialTab)}
+                    className={`group px-2.5 py-2.5 flex items-center gap-2 text-left transition-all duration-150 ${
+                      active
+                        ? "win-btn-primary"
+                        : "win-btn bg-[#faf6ee]/95 hover:-translate-y-0.5 hover:border-[#113cb0]"
+                    }`}
+                  >
+                    <PixelIcon type={icon.iconType} size={24} className="shrink-0" />
+                    <span className="text-[13px] font-bold whitespace-nowrap">{icon.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Section 3: System & Tools */}
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#1e1812]/85 text-[#f3ede2] font-pixel text-[10.5px] tracking-wider">
+              <span className="text-[#f5c84b]">03</span>
+              <span>TOOLS</span>
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              {UTILITY_ICONS.map((icon) => {
+                const active = isAppActive(icon);
+                return (
+                  <button
+                    key={icon.id}
+                    type="button"
+                    onClick={() => openApp(icon.appId)}
+                    className={`group py-2.5 px-1.5 flex flex-col items-center gap-1.5 text-center transition-all duration-150 ${
+                      active
+                        ? "win-btn-primary"
+                        : "win-btn bg-[#faf6ee]/95 hover:-translate-y-0.5 hover:border-[#113cb0]"
+                    }`}
+                  >
+                    <PixelIcon type={icon.iconType} size={30} />
+                    <span className="text-[12.5px] font-bold leading-tight">{icon.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </aside>
+
+        {/* ================= DESKTOP RIGHT VISUAL SHOWCASE COLUMN (>=1360px) ================= */}
         {showArtifacts && (
-          <div className="hidden xl:block">
-            {/* Warm Sticky Note */}
+          <aside
+            aria-label="Desktop Archive Artifacts"
+            className="hidden min-[1360px]:flex fixed right-6 top-6 z-[4] w-[300px] flex-col gap-5"
+          >
+            {/* Prominent Framed Archival Polaroid */}
+            <motion.div
+              whileHover={{ rotate: 0, y: -3 }}
+              initial={{ opacity: 0, rotate: -1.4, y: 10 }}
+              animate={{ opacity: 1, rotate: -1.4, y: 0 }}
+              transition={{ duration: 0.22 }}
+              className="bg-[#fdfbf6] border-2 border-[#29221b] shadow-[7px_8px_0_rgba(34,28,22,0.22)] p-3 pb-3.5"
+            >
+              <button
+                type="button"
+                onClick={() => openApp("photo-viewer")}
+                className="block w-full text-left group"
+              >
+                <div className="overflow-hidden border-2 border-[#7d7365]">
+                  <img
+                    src="/images/retro-desk.jpg"
+                    alt="Armaan's San Francisco desk archive"
+                    className="w-full h-[175px] object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <div className="mt-3 flex items-center justify-between gap-2">
+                  <div>
+                    <div className="font-mono-retro text-[12px] font-bold text-[#1e1812]">
+                      SF_DESK_98.JPG
+                    </div>
+                    <div className="text-[12.5px] text-[#5c5246]">
+                      San Francisco Studio Archive
+                    </div>
+                  </div>
+                  <span className="win-btn px-2.5 py-1 text-[12px] font-semibold text-[#113cb0] shrink-0">
+                    Gallery ↗
+                  </span>
+                </div>
+              </button>
+            </motion.div>
+
+            {/* Spacious, Readable Sticky Note */}
             {showStickyNote && (
               <motion.div
-                drag
-                dragMomentum={false}
-                initial={{ opacity: 0, rotate: 1.5, y: 8 }}
-                animate={{ opacity: 1, rotate: 1.5, y: 0 }}
-                className="fixed right-7 top-6 z-[4] w-56 bg-[#f7e79c] border-2 border-[#7a7062] shadow-[5px_6px_0_rgba(34,28,22,0.22)] p-3 cursor-grab active:cursor-grabbing"
+                initial={{ opacity: 0, rotate: 1, y: 10 }}
+                animate={{ opacity: 1, rotate: 1, y: 0 }}
+                transition={{ duration: 0.24, delay: 0.05 }}
+                className="bg-[#f9ea9f] border-2 border-[#7d7365] shadow-[6px_7px_0_rgba(34,28,22,0.2)] p-4"
               >
-                <div className="flex items-center justify-between border-b border-[#d4c274] pb-1 mb-2">
-                  <span className="font-pixel text-[9px] text-[#5c4e1f]">
-                    STICKY_NOTE.TXT
+                <div className="flex items-center justify-between border-b-2 border-[#dbc874] pb-2 mb-2.5">
+                  <span className="font-pixel text-[11px] text-[#5c4e1f]">
+                    📌 NOTE_TO_VISITOR.TXT
                   </span>
                   <button
                     type="button"
-                    aria-label="Close sticky note"
+                    aria-label="Dismiss note"
                     onClick={() => setShowStickyNote(false)}
-                    className="text-xs font-bold text-[#5c4e1f] hover:text-[#221c16]"
+                    className="text-base font-bold text-[#5c4e1f] hover:text-[#1e1812] leading-none px-1"
                   >
                     ×
                   </button>
                 </div>
-                <p className="font-mono-retro text-[11px] leading-relaxed text-[#3a321a]">
-                  Welcome to my computer! Drag windows, test your own wallpaper in Display, or
-                  open <strong>MS-DOS</strong> &amp; type <code>help</code>.
+                <p className="text-[14px] leading-relaxed text-[#332c16] font-medium">
+                  Welcome to my computer! Single-click any icon to explore, drag windows anywhere,
+                  or test your own photo as the wallpaper.
                 </p>
-                <p className="font-pixel text-[10px] text-[#b85c38] mt-2">
-                  — Ship, Ship, Ship!
-                </p>
+                <div className="mt-3 flex items-center justify-between gap-2">
+                  <span className="font-pixel text-[11px] text-[#b85c38]">
+                    — Ship, Ship, Ship!
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => openApp("display")}
+                    className="win-btn px-2.5 py-1 text-[12px] font-semibold text-[#1e1812]"
+                  >
+                    🎨 Wallpaper
+                  </button>
+                </div>
               </motion.div>
             )}
 
-            {/* Floating Retro Polaroid Photo File */}
-            <motion.div
-              drag
-              dragMomentum={false}
-              initial={{ opacity: 0, rotate: -2.5 }}
-              animate={{ opacity: 1, rotate: -2.5 }}
-              onDoubleClick={() => openApp("photo-viewer")}
-              className="fixed right-12 top-56 z-[4] w-48 bg-[#fbf8f1] border-2 border-[#2b241d] shadow-[6px_7px_0_rgba(34,28,22,0.22)] p-2 pb-3 cursor-grab active:cursor-grabbing"
-            >
-              <img
-                src="/images/retro-desk.jpg"
-                alt="Floating SF Desk Polaroid"
-                className="w-full h-32 object-cover border border-[#7a7062] pointer-events-none"
-              />
-              <div className="mt-2 flex items-center justify-between font-mono-retro text-[10px] text-[#5c5246]">
-                <span>SF_DESK_98.JPG</span>
-                <button
-                  type="button"
-                  onClick={() => openApp("photo-viewer")}
-                  className="text-[#1038a8] underline"
+            {/* Clean Retro Audio Deck (No overlapping watermark!) */}
+            <div className="bg-[#1e1b17] border-2 border-[#7d7365] shadow-[6px_7px_0_rgba(34,28,22,0.24)] p-3.5 text-[#c5ff4a] font-mono-retro">
+              <div className="flex items-center justify-between text-[11px] text-[#a89f91] mb-1.5">
+                <span className="font-pixel text-[10px] text-[#1fc7ff]">NOW PLAYING</span>
+                <span>YOUTUBE MUSIC</span>
+              </div>
+              <div className="text-[14.5px] font-semibold text-[#fffefb] truncate">
+                ♫ {PROFILE.playlistTitle}
+              </div>
+              <div className="mt-2.5 flex items-center justify-between gap-2">
+                <div className="flex items-end gap-[3px] h-4" aria-hidden="true">
+                  {[55, 85, 40, 100, 70, 45, 90, 60].map((h, idx) => (
+                    <span
+                      key={idx}
+                      style={{ height: `${h}%` }}
+                      className="w-1.5 bg-[#c5ff4a]/90 block"
+                    />
+                  ))}
+                </div>
+                <a
+                  href={PROFILE.playlistUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[12.5px] font-semibold text-[#c5ff4a] hover:underline"
                 >
-                  Open
-                </button>
+                  Listen ↗
+                </a>
               </div>
-            </motion.div>
-
-            {/* Mini Winamp-style Playlist Chip */}
-            <motion.div
-              drag
-              dragMomentum={false}
-              className="fixed right-8 bottom-24 z-[4] w-56 bg-[#1e1b17] border-2 border-[#7a7062] shadow-[4px_5px_0_rgba(34,28,22,0.25)] p-2 text-[#c5ff4a] font-mono-retro cursor-grab active:cursor-grabbing"
-            >
-              <div className="flex items-center justify-between text-[9px] text-[#9e9383] mb-1">
-                <span>WINAMP_MINI</span>
-                <span className="text-[#1fc7ff]">128 KBPS</span>
-              </div>
-              <div className="text-[11px] truncate">♫ {PROFILE.playlistTitle}</div>
-              <a
-                href={PROFILE.playlistUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block mt-1 text-[10px] text-[#fbf8f1] underline hover:text-[#c5ff4a]"
-              >
-                Open on YouTube Music ↗
-              </a>
-            </motion.div>
-          </div>
+            </div>
+          </aside>
         )}
 
-        {/* Open Application Windows */}
+        {/* ================= OPEN APPLICATION WINDOWS ================= */}
         <AnimatePresence>
           {windows.map((win) => (
             <WindowFrame
@@ -699,10 +800,10 @@ export function DesktopOS() {
               iconType={APP_ICON_MAP[win.id]}
               statusLeft={
                 win.id === "ie-browser"
-                  ? "Connected · 56Kbps Archive Modem"
+                  ? "Connected · IE 98 Social Portals"
                   : win.id === "terminal"
-                  ? "C:\\ARMAAN> Ready for input"
-                  : "Welcome to Armaan's Computer"
+                  ? "C:\\ARMAAN> Type 'help' for commands"
+                  : "Welcome to Armaan's Computer · Drag titlebar to move"
               }
               statusRight={
                 win.id === "my-computer"
@@ -728,41 +829,30 @@ export function DesktopOS() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
               style={{ left: contextMenu.x, top: contextMenu.y }}
-              className="win-window-frame fixed z-[970] w-52 p-1 text-xs"
+              className="win-window-frame fixed z-[970] w-60 p-1.5 text-[13.5px] font-medium"
             >
               <button
                 type="button"
-                onClick={() => {
-                  setIconPositions(getDefaultIconPositions());
-                  setContextMenu(null);
-                  retroSound.play("click");
-                }}
-                className="w-full text-left px-2.5 py-1.5 hover:bg-[#1545c2] hover:text-[#fffdf8]"
-              >
-                Arrange Icons Automatically
-              </button>
-              <button
-                type="button"
                 onClick={() => openApp("display")}
-                className="w-full text-left px-2.5 py-1.5 hover:bg-[#1545c2] hover:text-[#fffdf8]"
+                className="w-full text-left px-3 py-2 hover:bg-[#1442b8] hover:text-[#fffefb]"
               >
-                Wallpaper &amp; Display Properties...
+                🎨 Wallpaper &amp; Display...
               </button>
               <button
                 type="button"
                 onClick={() => openApp("terminal")}
-                className="w-full text-left px-2.5 py-1.5 hover:bg-[#1545c2] hover:text-[#fffdf8]"
+                className="w-full text-left px-3 py-2 hover:bg-[#1442b8] hover:text-[#fffefb]"
               >
-                Open MS-DOS Prompt
+                &gt;_ Open MS-DOS Prompt
               </button>
-              <div className="my-1 border-t border-[#b7ad9d]" />
+              <div className="my-1 border-t border-[#c9bfb0]" />
               <button
                 type="button"
                 onClick={() => {
                   setCrtEnabled((v) => !v);
                   setContextMenu(null);
                 }}
-                className="w-full text-left px-2.5 py-1.5 hover:bg-[#1545c2] hover:text-[#fffdf8]"
+                className="w-full text-left px-3 py-2 hover:bg-[#1442b8] hover:text-[#fffefb]"
               >
                 {crtEnabled ? "✓ CRT Scanline Filter" : "Enable CRT Scanline Filter"}
               </button>
@@ -772,9 +862,9 @@ export function DesktopOS() {
                   setScreensaverActive(true);
                   setContextMenu(null);
                 }}
-                className="w-full text-left px-2.5 py-1.5 hover:bg-[#1545c2] hover:text-[#fffdf8]"
+                className="w-full text-left px-3 py-2 hover:bg-[#1442b8] hover:text-[#fffefb]"
               >
-                Launch Screensaver ✨
+                ✨ Launch Screensaver
               </button>
             </motion.div>
           )}
@@ -787,14 +877,14 @@ export function DesktopOS() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 16 }}
-              className="win-window-frame fixed right-3 bottom-14 z-[850] w-72 max-w-[calc(100vw-24px)] p-[3px]"
+              className="win-window-frame fixed right-6 bottom-[72px] z-[850] w-80 max-w-[calc(100vw-24px)] p-1"
             >
-              <div className="bg-[#f9f1d0] p-2.5 text-[#221c16]">
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="font-pixel text-[10px] text-[#1038a8]">
+              <div className="bg-[#fbf3d5] p-3.5 text-[#1e1812]">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="font-pixel text-[11px] text-[#113cb0]">
                     💡 {SYSTEM_NOTIFICATIONS[toastIndex].title}
                   </span>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() =>
@@ -802,20 +892,20 @@ export function DesktopOS() {
                           i === null ? 0 : (i + 1) % SYSTEM_NOTIFICATIONS.length
                         )
                       }
-                      className="font-mono-retro text-[10px] underline text-[#5c5246]"
+                      className="font-mono-retro text-[11.5px] font-semibold underline text-[#5c5246]"
                     >
                       Next
                     </button>
                     <button
                       type="button"
                       onClick={() => setToastIndex(null)}
-                      className="text-xs font-bold leading-none px-1 hover:bg-[#e2dacd]"
+                      className="text-base font-bold leading-none px-1 hover:bg-[#e6dfd2]"
                     >
                       ×
                     </button>
                   </div>
                 </div>
-                <p className="text-[11px] leading-snug text-[#3a322a]">
+                <p className="text-[13px] leading-relaxed text-[#3a322a]">
                   {SYSTEM_NOTIFICATIONS[toastIndex].body}
                 </p>
               </div>
@@ -864,7 +954,7 @@ export function DesktopOS() {
         }}
       />
 
-      {/* Subtle CRT Scanlines & Phosphor Vignette */}
+      {/* Optional Subtle CRT Scanlines */}
       {crtEnabled && <div className="crt-overlay fixed inset-0 z-[920]" />}
 
       {/* Retro Error / Info Modal */}

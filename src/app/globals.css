@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --win-bg: #e2dacd;
-  --win-surface: #ece5d8;
-  --win-inset: #fbf8f1;
-  --win-border-light: #fffdf8;
-  --win-border-mid: #c4baab;
-  --win-border-dark: #7a7062;
-  --win-border-deep: #2b241d;
-  --win-text: #221c16;
-  --win-muted: #665c4f;
-  --win-title-from: #0f38a8;
+  --win-bg: #e6dfd2;
+  --win-surface: #f0eadf;
+  --win-inset: #fdfbf6;
+  --win-border-light: #fffefb;
+  --win-border-mid: #c9bfb0;
+  --win-border-dark: #7d7365;
+  --win-border-deep: #29221b;
+  --win-text: #1e1812;
+  --win-muted: #5c5246;
+  --win-title-from: #113cb0;
   --win-title-to: #2d6ff5;
-  --win-title-inactive-from: #867d70;
-  --win-title-inactive-to: #a89f91;
+  --win-title-inactive-from: #8a8174;
+  --win-title-inactive-to: #a79e90;
   --win-terra: #b85c38;
   --win-acid: #c5ff4a;
   --win-cyan: #1fc7ff;
@@ -30,7 +30,8 @@ body {
   background-color: #d6cbb9;
   color: var(--win-text);
   font-family: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, sans-serif;
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='24' viewBox='0 0 20 24'%3E%3Cpath d='M1 1 L1 18 L5.5 14 L8.5 21 L11.5 19.6 L8.5 12.8 L14.5 12.8 Z' fill='%23fffdf8' stroke='%231b1611' stroke-width='1.5' stroke-linejoin='miter'/%3E%3C/svg%3E") 1 1, auto;
+  font-size: 16px;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26' viewBox='0 0 20 24'%3E%3Cpath d='M1 1 L1 18 L5.5 14 L8.5 21 L11.5 19.6 L8.5 12.8 L14.5 12.8 Z' fill='%23fffdf8' stroke='%231b1611' stroke-width='1.5' stroke-linejoin='miter'/%3E%3C/svg%3E") 1 1, auto;
   user-select: none;
   -webkit-font-smoothing: antialiased;
 }
@@ -39,7 +40,7 @@ a,
 button,
 [role="button"],
 .cursor-retro-pointer {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='24' viewBox='0 0 22 24'%3E%3Cpath d='M7 2 L7 11 L4.5 9.5 L2.5 11.5 L7.5 19 L16 19 L18 11 L15.5 9.5 L15.5 8 L13 7.5 L13 6.5 L10 6.5 L10 2 Z' fill='%23fffdf8' stroke='%231b1611' stroke-width='1.5' stroke-linejoin='miter'/%3E%3C/svg%3E") 7 2, pointer;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='26' viewBox='0 0 22 24'%3E%3Cpath d='M7 2 L7 11 L4.5 9.5 L2.5 11.5 L7.5 19 L16 19 L18 11 L15.5 9.5 L15.5 8 L13 7.5 L13 6.5 L10 6.5 L10 2 Z' fill='%23fffdf8' stroke='%231b1611' stroke-width='1.5' stroke-linejoin='miter'/%3E%3C/svg%3E") 7 2, pointer;
 }
 
 input,
@@ -60,89 +61,109 @@ textarea {
   font-family: var(--font-ibm-plex-mono), monospace;
 }
 
-/* Authentic multi-layer Win98 tactile bevels */
+/* Polished, tactile Win98 bevels scaled for modern Retina displays */
 .win-raised {
   background-color: var(--win-bg);
   box-shadow:
-    inset 1px 1px 0 var(--win-border-light),
-    inset -1px -1px 0 var(--win-border-dark),
-    inset 2px 2px 0 #f4efe6,
-    inset -2px -2px 0 var(--win-border-mid),
-    0 1px 0 var(--win-border-deep),
-    1px 0 0 var(--win-border-deep),
-    1px 1px 0 var(--win-border-deep);
+    inset 1.5px 1.5px 0 var(--win-border-light),
+    inset -1.5px -1.5px 0 var(--win-border-dark),
+    0 1.5px 0 var(--win-border-deep),
+    1.5px 0 0 var(--win-border-deep),
+    1.5px 1.5px 0 var(--win-border-deep);
 }
 
 .win-window-frame {
   background-color: var(--win-bg);
+  border: 2px solid var(--win-border-deep);
   box-shadow:
-    inset 1px 1px 0 var(--win-border-light),
-    inset -1px -1px 0 var(--win-border-deep),
-    inset 2px 2px 0 #f5f0e7,
+    inset 2px 2px 0 var(--win-border-light),
     inset -2px -2px 0 var(--win-border-dark),
-    6px 8px 0 rgba(35, 28, 20, 0.22),
-    0 14px 36px rgba(35, 28, 20, 0.24);
+    8px 10px 0 rgba(35, 28, 20, 0.2),
+    0 20px 48px rgba(35, 28, 20, 0.24);
 }
 
 .win-sunken {
   background-color: var(--win-inset);
+  border: 1.5px solid var(--win-border-dark);
   box-shadow:
-    inset 1px 1px 0 var(--win-border-dark),
-    inset -1px -1px 0 var(--win-border-light),
-    inset 2px 2px 0 var(--win-border-deep),
-    inset -2px -2px 0 var(--win-border-mid);
+    inset 2px 2px 0 rgba(41, 34, 27, 0.14),
+    inset -1.5px -1.5px 0 var(--win-border-light);
 }
 
 .win-sunken-soft {
   background-color: var(--win-surface);
+  border: 1px solid var(--win-border-mid);
   box-shadow:
-    inset 1px 1px 0 var(--win-border-dark),
+    inset 1px 1px 0 rgba(41, 34, 27, 0.12),
     inset -1px -1px 0 var(--win-border-light);
 }
 
 .win-btn {
-  background-color: var(--win-bg);
+  background-color: var(--win-surface);
   color: var(--win-text);
+  border: 1.5px solid var(--win-border-deep);
   box-shadow:
-    inset 1px 1px 0 var(--win-border-light),
-    inset -1px -1px 0 var(--win-border-deep),
-    inset 2px 2px 0 #f6f1e8,
-    inset -2px -2px 0 var(--win-border-dark);
-  transition: background-color 0.08s ease;
+    inset 1.5px 1.5px 0 var(--win-border-light),
+    inset -1.5px -1.5px 0 var(--win-border-dark),
+    2px 2px 0 rgba(35, 28, 20, 0.14);
+  transition: background-color 0.12s ease, transform 0.08s ease, box-shadow 0.12s ease;
 }
 
 .win-btn:hover {
-  background-color: #ebe4d7;
+  background-color: #f8f4ec;
+  box-shadow:
+    inset 1.5px 1.5px 0 var(--win-border-light),
+    inset -1.5px -1.5px 0 var(--win-border-dark),
+    3px 3px 0 rgba(17, 60, 176, 0.22);
 }
 
 .win-btn:active,
 .win-btn-pressed {
-  background-color: #d8cfc0;
+  background-color: #dcd3c4;
+  border: 1.5px solid var(--win-border-deep);
   box-shadow:
-    inset 1px 1px 0 var(--win-border-deep),
-    inset -1px -1px 0 var(--win-border-light),
-    inset 2px 2px 0 var(--win-border-dark);
+    inset 2px 2px 0 rgba(41, 34, 27, 0.28),
+    inset -1px -1px 0 var(--win-border-light);
+  transform: translate(1px, 1px);
+}
+
+.win-btn-primary {
+  background-color: #1442b8;
+  color: #fffefb;
+  border: 1.5px solid #16120e;
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.35),
+    inset -1.5px -1.5px 0 rgba(10, 24, 70, 0.55),
+    2px 2px 0 rgba(35, 28, 20, 0.22);
+  transition: background-color 0.12s ease, transform 0.08s ease;
+}
+
+.win-btn-primary:hover {
+  background-color: #1e52d8;
+}
+
+.win-btn-primary:active {
   transform: translate(1px, 1px);
 }
 
 .win-titlebar-active {
   background: linear-gradient(90deg, var(--win-title-from) 0%, var(--win-title-to) 75%, #4a8eff 100%);
-  color: #fffdf8;
+  color: #fffefb;
 }
 
 .win-titlebar-inactive {
   background: linear-gradient(90deg, var(--win-title-inactive-from) 0%, var(--win-title-inactive-to) 100%);
-  color: #e9e2d6;
+  color: #efe8dd;
 }
 
 /* Custom Wallpapers */
 .wallpaper-warm-archive {
-  background-color: #ddd4c3;
+  background-color: #dfd6c6;
   background-image:
     radial-gradient(circle at 20% 20%, rgba(255, 250, 240, 0.65) 0%, transparent 55%),
     radial-gradient(circle at 82% 78%, rgba(184, 92, 56, 0.16) 0%, transparent 50%),
     radial-gradient(rgba(43, 36, 29, 0.08) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 16px 16px;
+  background-size: 100% 100%, 100% 100%, 18px 18px;
 }
 
 .wallpaper-classic-teal {
@@ -171,32 +192,33 @@ textarea {
   background:
     linear-gradient(
       rgba(18, 16, 14, 0) 50%,
-      rgba(18, 16, 14, 0.045) 50%
+      rgba(18, 16, 14, 0.035) 50%
     ),
-    radial-gradient(circle at center, transparent 62%, rgba(32, 24, 16, 0.22) 100%);
+    radial-gradient(circle at center, transparent 66%, rgba(32, 24, 16, 0.16) 100%);
   background-size: 100% 3px, 100% 100%;
 }
 
 /* Retro chunky scrollbars */
 .win-scroll::-webkit-scrollbar {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
 }
 
 .win-scroll::-webkit-scrollbar-track {
-  background: repeating-conic-gradient(#e9e2d5 0% 25%, #d6cdc0 0% 50%) 50% / 4px 4px;
+  background: #eae3d6;
+  border-left: 1px solid #c9bfb0;
 }
 
 .win-scroll::-webkit-scrollbar-thumb {
-  background: var(--win-bg);
-  box-shadow:
-    inset 1px 1px 0 var(--win-border-light),
-    inset -1px -1px 0 var(--win-border-deep),
-    inset 2px 2px 0 #f4efe6,
-    inset -2px -2px 0 var(--win-border-dark);
+  background: #d5ccbd;
+  border: 1.5px solid #29221b;
+  box-shadow: inset 1px 1px 0 #fffefb;
 }
 
-/* Text selectable inside window content */
+.win-scroll::-webkit-scrollbar-thumb:hover {
+  background: #c7bdb0;
+}
+
 .selectable-text {
   user-select: text;
 }
