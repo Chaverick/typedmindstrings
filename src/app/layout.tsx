@@ -1,31 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { IBM_Plex_Mono, Silkscreen, Space_Grotesk, VT323 } from "next/font/google";
 import "./globals.css";
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  weight: ["400", "500", "600", "700"],
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  variable: "--font-ibm-plex-mono",
-  weight: ["400", "500", "600"],
-});
-
-const silkscreen = Silkscreen({
-  subsets: ["latin"],
-  variable: "--font-silkscreen",
-  weight: ["400", "700"],
-});
-
-const vt323 = VT323({
-  subsets: ["latin"],
-  variable: "--font-vt323",
-  weight: ["400"],
-});
 
 export const metadata: Metadata = {
   title: "Armaan Shahanshah — typedmindstrings OS 98",
@@ -47,10 +22,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${ibmPlexMono.variable} ${silkscreen.variable} ${vt323.variable}`}
-    >
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&family=VT323&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body className="antialiased overflow-hidden">
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=GT-NMJZJTTD"

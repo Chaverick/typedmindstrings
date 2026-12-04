@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
 :root {
+  --font-space-grotesk: "Space Grotesk";
+  --font-ibm-plex-mono: "IBM Plex Mono";
+  --font-silkscreen: "Silkscreen";
+  --font-vt323: "VT323";
   --win-bg: #e6dfd2;
   --win-surface: #f0eadf;
   --win-inset: #fdfbf6;
