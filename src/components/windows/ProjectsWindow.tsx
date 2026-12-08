@@ -8,14 +8,25 @@ export function ProjectsWindow() {
   const [selectedId, setSelectedId] = useState(PROJECTS[0].id);
   const [filter, setFilter] = useState<string>("All");
 
-  const categories = ["All", "Live Apps", "AI & Vision", "Web & Tools", "Archive"];
+  const activeProjects = PROJECTS.filter((p) => !p.archived);
+  const archivedProjects = PROJECTS.filter((p) => p.archived);
+
+  const categories = [
+    "All",
+    "Live Apps",
+    "AI & Vision",
+    "Web & Tools",
+    `Archive (${archivedProjects.length})`,
+  ];
   const visible =
     filter === "All"
-      ? PROJECTS
+      ? activeProjects
       : filter === "Live Apps"
-      ? PROJECTS.filter((p) => p.status === "LIVE")
-      : PROJECTS.filter((p) => p.category === filter);
-  const selected = visible.find((p) => p.id === selectedId) ?? visible[0] ?? PROJECTS[0];
+      ? activeProjects.filter((p) => p.status === "LIVE")
+      : filter.startsWith("Archive")
+      ? archivedProjects
+      : activeProjects.filter((p) => p.category === filter);
+  const selected = visible.find((p) => p.id === selectedId) ?? visible[0] ?? activeProjects[0];
 
   return (
     <div className="flex flex-col h-full min-h-0 gap-3">

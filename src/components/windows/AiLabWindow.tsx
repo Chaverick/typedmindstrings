@@ -10,7 +10,7 @@ const ORACLE_QA = [
   },
   {
     q: "What excites you most about AI right now?",
-    a: "Local, calm, personal tools — like on-device awareness (Still Rhythm & Still PWA) and silent speech interfaces (Sub-vocalization) — plus shipping real full-stack utilities like Corridor Flights in days instead of quarters.",
+    a: "Building calm, private tools for everyday life — like gentle habit & posture companions (Still & Still Rhythm), stress-free flight search (Corridor), and exploring quieter ways to talk to AI.",
   },
   {
     q: "What's your motto when building?",
@@ -39,12 +39,12 @@ export function AiLabWindow() {
               </span>
             </div>
             <span className="font-mono-retro text-[12px] text-[#1fc7ff] border border-[#1fc7ff]/50 px-2.5 py-0.5">
-              ON-DEVICE · VIBE CODING · LIVE SHIPS
+              PRIVATE TOOLS · EVERYDAY IDEAS · LIVE APPS
             </span>
           </div>
           <p className="text-[16px] text-[#e5ded2] leading-relaxed max-w-3xl">
-            Where Armaan tests AI &amp; product ideas by shipping them — from 100% local MediaPipe
-            vision companions to full-stack Cloudflare Worker travel tools.
+            Where Armaan turns personal frustrations and curiosities into working tools — from calm,
+            private habit companions to simpler international flight search.
           </p>
         </div>
 

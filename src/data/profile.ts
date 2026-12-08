@@ -123,9 +123,9 @@ export const SOCIAL_PROFILES: SocialProfile[] = [
     vibe: "Where ideas stop being slides and start compiling.",
     accent: "#24292E",
     highlights: [
-      "Corridor — calm country-to-city live Google Flights search (Next.js + Cloudflare Worker)",
-      "Still Rhythm & Still PWA — 100% on-device calm awareness companions using local MediaPipe",
-      "typedmindstrings — this very Windows 98 personal OS",
+      "Corridor — calm international flight search across multiple cities, dates & visa-free layovers",
+      "Still & Still Rhythm — private, calm desk companions for habit awareness, posture & focus",
+      "typedmindstrings — this interactive Windows 98 personal website",
     ],
   },
   {

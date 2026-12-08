@@ -11,6 +11,7 @@ export interface ProjectItem {
   liveUrl?: string;
   repoUrl?: string;
   status: "LIVE" | "PROTOTYPE" | "EXPERIMENT" | "ARCHIVE";
+  archived?: boolean;
 }
 
 export interface AiExperiment {
@@ -47,20 +48,20 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "corridor-flights",
     fileName: "CORRIDOR_FLIGHTS.EXE",
-    title: "Corridor — Calm Live Flight Search",
+    title: "Corridor — Calm Flight Search",
     category: "Web & Tools",
     year: "2026",
-    stack: ["Next.js", "TypeScript", "Cloudflare Workers", "SerpApi", "GitHub Pages"],
+    stack: ["Next.js", "TypeScript", "Cloudflare Workers", "Google Flights"],
     summary:
-      "A calm, mobile-friendly country-to-city live flight search app backed by a free Cloudflare Worker querying Google Flights live on demand — with multi-origin fan-out, flexible date offsets, and zero-call client filtering.",
+      "A simpler, calmer way to hunt for international flights when you're flexible on which city you fly out of, which dates you travel, and which layover airports you want to avoid.",
     highlights: [
-      "1-tap country-to-city live Google Flights search fanning out up to 7×7 airports per call",
-      "Midnight wrap-around departure windows (e.g. 23:00–04:00) & saved travel presets (India ↔ NYC)",
-      "On-demand round-trip return legs, transit-visa hub exclusions (LHR, CDG, FRA, AMS, YYZ), and 45-min Cloudflare edge cache",
-      "Direct verification links to Google Flights & Skyscanner with warm paper / editorial dark mode",
+      "Search flights from an entire country or region to a city in one tap — instead of juggling 10 browser tabs for different airports",
+      "Explore flexible dates around your target day and handle late-night / early-morning departures cleanly",
+      "Save your go-to travel routes (like India ↔ NYC) and filter out layover hubs that require transit visas",
+      "Jump straight into Google Flights or Skyscanner when you spot a fare you want to book",
     ],
     whyBuilt:
-      "Searching international corridors across multiple cities, flexible dates, and visa-free layovers shouldn't take 14 noisy browser tabs.",
+      "Comparing international flights across multiple family cities, flexible dates, and transit-visa rules always felt way noisier and more stressful than it needed to be.",
     liveUrl: "https://chaverick.github.io/corridor-flights/",
     repoUrl: "https://github.com/Chaverick/corridor-flights",
     status: "LIVE",
@@ -71,17 +72,17 @@ export const PROJECTS: ProjectItem[] = [
     title: "Still Rhythm",
     category: "AI & Vision",
     year: "2026",
-    stack: ["React", "TypeScript", "Vite", "MediaPipe Vision", "Web Audio"],
+    stack: ["On-Device Vision", "React", "TypeScript", "Web Audio"],
     summary:
-      "A calm, 100% on-device workday companion running bundled MediaPipe Face, Hand & Pose models completely locally in your browser — with zero cloud calls.",
+      "A quiet, completely private desk companion that helps you stay aware of unconscious habits like eyebrow plucking, catch restlessness early, balance sitting and standing, and look after neck and shoulder comfort — without annoying popups.",
     highlights: [
-      "Gentle eyebrow awareness (warm peripheral glow + singing-bowl chime) & 60s guided cyclic-sighing restlessness resets",
-      "Quiet sitting & standing balance bar with zero nagging popups + Meeting / Bed pause mode",
-      "Silent neck/shoulder comfort & face-touch logging with Picture-in-Picture floating mini-window",
-      "Plain-English next-day pattern summary & interactive hourly timeline",
+      "Gives a gentle screen-edge glow and soft chime when a hand lingers near your brows, plus a 60-second guided breathing reset when restlessness builds up",
+      "Quietly tracks sitting vs. standing balance throughout your workday and automatically pauses during meetings",
+      "Observes forward leaning, shoulder tension, and face touches silently in the background to support neck and back comfort",
+      "Greets you the next day with a plain-English summary of your patterns — while keeping all camera video 100% private on your own device",
     ],
     whyBuilt:
-      "Built out of personal curiosity around posture, cervical comfort, and gentle ambient software that respects privacy by keeping every frame strictly on-device.",
+      "I wanted gentle, supportive software for everyday desk habits and neck/back comfort that feels calming — never naggy — and never sends camera footage to the cloud.",
     liveUrl: "https://chaverick.github.io/Still-Rhythm/",
     repoUrl: "https://github.com/Chaverick/Still-Rhythm",
     status: "LIVE",
@@ -89,20 +90,20 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "still-pwa",
     fileName: "STILL_PWA.APP",
-    title: "Still — On-Device Awareness PWA",
+    title: "Still — Gentle Habit Companion",
     category: "AI & Vision",
     year: "2026",
-    stack: ["PWA", "TypeScript", "Vite", "MediaPipe Vision", "Service Worker"],
+    stack: ["Offline Web App", "iPadOS & Desktop", "On-Device Vision"],
     summary:
-      "An offline-ready, 100% on-device eyebrow-plucking awareness & Habit Reversal Training (HRT) PWA engineered for iPadOS Safari, iPadOS Chrome, and desktop browsers.",
+      "A minimal, private companion designed for iPads and desktops to help you gently notice and interrupt eyebrow-plucking urges in real time.",
     highlights: [
-      "Battery-friendly 4 FPS local FaceLandmarker + HandLandmarker loop with 1.5s face occlusion cache",
-      "Engineered for iPadOS Safari quirks (instant gesture audio unlock, GPU→CPU fallback, Screen Wake Lock)",
-      "Stage 1 warm screen-edge glow + singing-bowl chime, Stage 2 60s HRT pause sheet with Grace recovery",
-      "Privacy-first Silhouette preview mode & full offline Service Worker model caching",
+      "Uses a warm peripheral glow and soft singing-bowl chime as a calm heads-up, followed by a 60-second guided hand-reset pause if an urge continues",
+      "Designed to feel supportive rather than punishing — with compassionate recovery check-ins and easy false-alarm dismissals",
+      "Offers a privacy-first silhouette preview so you don't have to stare at a live camera feed of yourself",
+      "Works offline and keeps everything 100% local on your device",
     ],
     whyBuilt:
-      "Wanted a calm, compassionate, zero-cloud Habit Reversal Training companion that actually works reliably on an iPad sitting beside a desk.",
+      "Wanted a calm, judgment-free everyday tool for habit awareness that works effortlessly on an iPad sitting beside a desk.",
     liveUrl: "https://chaverick.github.io/Still/",
     repoUrl: "https://github.com/Chaverick/Still",
     status: "LIVE",
@@ -113,16 +114,15 @@ export const PROJECTS: ProjectItem[] = [
     title: "typedmindstrings OS 98",
     category: "Web & Tools",
     year: "2026",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Web Audio"],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     summary:
-      "This very personal website — turning a static portfolio into a warm-beige Windows 98 × Y2K personal computer archive.",
+      "This very personal website — built to feel like sitting down at my desk and poking around my computer instead of scrolling a traditional resume.",
     highlights: [
-      "Interactive multi-window desktop OS with Start Menu, Taskbar, MS-DOS Prompt & custom wallpaper tester",
-      "Zero-dependency Web Audio API retro sound synthesizer & canvas starfield screensaver",
-      "Automated static export deployment to GitHub Pages on typedmindstrings.com",
+      "Browse my work, side projects, AI experiments, hands-on workshop, and notes through interactive windows",
+      "Switch wallpapers (or preview your own photo), open a working retro command prompt, and find a few hidden Easter eggs",
     ],
     whyBuilt:
-      "Personal sites shouldn't feel like sterile resumes. Opening this URL should feel like pulling up a chair at my actual desk.",
+      "Personal websites are way more fun when they feel alive, a little nostalgic, and genuinely reflect how you think.",
     liveUrl: "https://typedmindstrings.com/",
     repoUrl: "https://github.com/Chaverick/typedmindstrings",
     status: "LIVE",
@@ -133,35 +133,36 @@ export const PROJECTS: ProjectItem[] = [
     title: "Sub-vocalization",
     category: "AI & Vision",
     year: "2026",
-    stack: ["AI Research", "Camera Vision", "Speech Modeling"],
+    stack: ["Concept", "Silent Speech", "Camera Vision"],
     summary:
-      "An exploration into silent human-computer input: can a model recognize your voice patterns without speaking out loud — via subvocalization cues or camera-based lip reading?",
+      "An early exploration into talking to AI without speaking out loud — investigating whether a model can pick up quiet, silent speech via lip reading or subtle vocal cues.",
     highlights: [
-      "Research sandbox investigating non-loud verbal input patterns for everyday personal AI",
-      "Exploring camera lip-reading & silent articulation approaches",
+      "Explores how to interact with AI assistants quietly in public places or shared offices without feeling awkward",
+      "Early concept testing silent articulation and camera-based lip reading as everyday input",
     ],
     whyBuilt:
-      "Talking aloud to AI assistants in public feels awkward. Exploring quieter, more natural ways to talk to machines.",
+      "Speaking out loud to AI assistants around other people still feels unnatural — curious what a quieter interface could look like.",
     repoUrl: "https://github.com/Chaverick/Sub-vocalization",
     status: "EXPERIMENT",
   },
   {
     id: "decibel-meter",
     fileName: "DECIBEL_GPT.JS",
-    title: "Decibel Meter (Early ChatGPT Build)",
+    title: "Browser Sound Meter",
     category: "Archive",
     year: "2023",
-    stack: ["JavaScript", "Web Audio API", "Early AI Pair-Coding"],
+    stack: ["JavaScript", "Web Audio"],
     summary:
-      "One of my earliest vibe-coding experiments from Jan 2023 — building a browser-based sound/decibel meter with early ChatGPT.",
+      "An archived 2023 weekend experiment that measures room noise levels directly in your browser — one of my very first projects built by pair-coding with early ChatGPT.",
     highlights: [
-      "Browser microphone volume & decibel visualization built in pure JavaScript",
-      "Early milestone testing conversational AI coding workflows from scratch",
+      "Measures live ambient loudness using your device microphone right in a browser tab",
+      "Early milestone testing how far AI pair-coding could take a rough idea from scratch",
     ],
     whyBuilt:
-      "Testing how far conversational AI could go in helping a PM ship working browser utilities from scratch.",
+      "Curiosity test back in early 2023 to see if I could go from idea to a working browser utility using conversational AI.",
     repoUrl: "https://github.com/Chaverick/Decibel_meter_ChatGPT",
     status: "ARCHIVE",
+    archived: true,
   },
   {
     id: "us-covid-ext",
@@ -169,16 +170,17 @@ export const PROJECTS: ProjectItem[] = [
     title: "US COVID Data Extension",
     category: "Archive",
     year: "2023",
-    stack: ["HTML", "JavaScript", "Browser Extension"],
+    stack: ["Chrome Extension", "HTML", "JavaScript"],
     summary:
-      "Lightweight browser extension surfacing up-to-date US COVID case numbers in one click.",
+      "An archived 2023 browser extension built to check the latest US COVID case numbers in a single click without opening news dashboards.",
     highlights: [
-      "Minimal single-popup Chrome extension pulling live public case statistics",
+      "Simple one-click browser popup showing up-to-date public case data",
     ],
     whyBuilt:
-      "Quick hands-on weekend build to understand Chrome extension architecture end-to-end.",
+      "A quick weekend build to learn how Chrome extensions work end-to-end.",
     repoUrl: "https://github.com/Chaverick/US_Covid_data",
     status: "ARCHIVE",
+    archived: true,
   },
 ];
 
@@ -186,41 +188,41 @@ export const AI_EXPERIMENTS: AiExperiment[] = [
   {
     id: "exp-still-rhythm",
     code: "LAB-01",
-    title: "Still Rhythm (On-Device Vision Companion)",
+    title: "Still Rhythm — Calm Workday Companion",
     status: "LIVE",
     summary:
-      "100% local MediaPipe Face, Hand & Pose companion for eyebrow awareness, cyclic-sighing resets, sit/stand balance, and next-day plain-English summaries.",
+      "A completely private desk companion for eyebrow awareness, guided breathing resets, sitting/standing balance, and plain-English next-day summaries.",
     details:
-      "Everything runs locally in WASM with zero cloud calls — exploring how ambient AI can feel calm and respectful instead of naggy.",
+      "Explores how personal AI can feel calming and respectful rather than intrusive — keeping every single video frame strictly on your own computer.",
     liveUrl: "https://chaverick.github.io/Still-Rhythm/",
     repoUrl: "https://github.com/Chaverick/Still-Rhythm",
-    tags: ["On-Device ML", "MediaPipe", "Calm Tech"],
+    tags: ["Private & Local", "Habits & Posture", "Calm Tech"],
   },
   {
     id: "exp-corridor",
     code: "LAB-02",
-    title: "Corridor (Vibe-Coded Flight Search Engine)",
+    title: "Corridor — Stress-Free International Flight Search",
     status: "LIVE",
     summary:
-      "Country-to-city live Google Flights search built end-to-end with Next.js + Cloudflare Workers, multi-origin batching, and 45-min edge caching.",
+      "Search live flights across entire countries, flexible date ranges, and visa-friendly layovers in one calm screen instead of 10 noisy tabs.",
     details:
-      "Proof of how fast a PM can ship a genuinely useful full-stack travel utility — including quota protection, midnight wrap-around windows, and transit-visa filtering.",
+      "Built end-to-end to solve a real personal headache — planning international trips across multiple departure cities and date offsets cleanly.",
     liveUrl: "https://chaverick.github.io/corridor-flights/",
     repoUrl: "https://github.com/Chaverick/corridor-flights",
-    tags: ["Next.js", "Cloudflare Workers", "Vibe Coding"],
+    tags: ["Travel Tool", "Live Flights", "Built End-to-End"],
   },
   {
     id: "exp-still-pwa",
     code: "LAB-03",
-    title: "Still PWA (Offline iPadOS Safari Vision)",
+    title: "Still — Gentle Habit Awareness for iPad",
     status: "LIVE",
     summary:
-      "Offline-capable Habit Reversal Training PWA engineered specifically around iPadOS Safari WebKit constraints at 4 FPS.",
+      "An offline, judgment-free iPad and desktop companion that gently helps interrupt eyebrow-plucking urges with soft cues and 60-second resets.",
     details:
-      "Includes eye-width normalized brow halos, 1.5s face occlusion caching, Web Audio singing-bowl chimes, and Silhouette privacy mode.",
+      "Focuses on compassionate habit design, privacy-first silhouette preview, and reliable offline use right beside your desk.",
     liveUrl: "https://chaverick.github.io/Still/",
     repoUrl: "https://github.com/Chaverick/Still",
-    tags: ["PWA", "iPadOS Safari", "Local Vision"],
+    tags: ["iPad Ready", "Habit Support", "100% Private"],
   },
   {
     id: "exp-subvocal",
@@ -228,11 +230,11 @@ export const AI_EXPERIMENTS: AiExperiment[] = [
     title: "Silent Voice & Lip-Reading Interface",
     status: "R&D",
     summary:
-      "Investigating silent speech interfaces via camera lip-reading and subvocalization signals.",
+      "Exploring how to talk to AI assistants quietly without speaking out loud — using camera lip-reading or subtle silent speech cues.",
     details:
-      "Early research sandbox exploring how non-loud verbal patterns could become an everyday input layer for personal AI.",
+      "Early research sandbox exploring quieter, more natural ways to interact with personal AI in shared spaces.",
     repoUrl: "https://github.com/Chaverick/Sub-vocalization",
-    tags: ["Multimodal", "Silent Input", "R&D"],
+    tags: ["Silent Input", "Voice UX", "Early Idea"],
   },
 ];
 

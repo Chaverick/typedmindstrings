@@ -26,13 +26,13 @@ const FEATURED_DESTINATIONS: Array<{
   {
     id: "projects",
     title: "Projects",
-    desc: "Corridor Flights, Still Rhythm, Still PWA, and public GitHub builds.",
+    desc: "Calm flight search, private habit companions, and other personal tools I've built.",
     icon: "folder",
   },
   {
     id: "ai-lab",
     title: "AI Lab",
-    desc: "On-device MediaPipe vision, vibe-coded apps, and Q&A oracle.",
+    desc: "Private desk companions, travel tools, and quiet AI experiments.",
     icon: "ai-lab",
   },
   {
@@ -51,7 +51,7 @@ const ALL_DRIVES: Array<{
   icon: Parameters<typeof PixelIcon>[0]["type"];
 }> = [
   { id: "work", drive: "C:\\", label: "WORK.EXE", desc: "Product & Trust & Safety", icon: "work" },
-  { id: "projects", drive: "D:\\", label: "Projects", desc: "7 builds · 4 live apps", icon: "folder" },
+  { id: "projects", drive: "D:\\", label: "Projects", desc: "5 active builds · 4 live", icon: "folder" },
   { id: "ai-lab", drive: "E:\\", label: "AI Lab", desc: "Experiments & Oracle toy", icon: "ai-lab" },
   { id: "workshop", drive: "F:\\", label: "The Workshop", desc: "Making things with hands", icon: "workshop" },
   { id: "ie-browser", drive: "W:\\", label: "Social Portals", desc: "LinkedIn, X, Threads, Instagram", icon: "ie" },
