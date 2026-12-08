@@ -20,7 +20,7 @@ const FEATURED_DESTINATIONS: Array<{
   {
     id: "work",
     title: "WORK.EXE",
-    desc: "YouTube Trust & Safety, Google PM journey, and how I think about product.",
+    desc: "10+ years across YouTube Shopping T&S, Community Safety, Google Security & startups.",
     icon: "work",
   },
   {
@@ -50,7 +50,7 @@ const ALL_DRIVES: Array<{
   desc: string;
   icon: Parameters<typeof PixelIcon>[0]["type"];
 }> = [
-  { id: "work", drive: "C:\\", label: "WORK.EXE", desc: "Product & Trust & Safety", icon: "work" },
+  { id: "work", drive: "C:\\", label: "WORK.EXE", desc: "6 chapters · Sr. PM @ YouTube", icon: "work" },
   { id: "projects", drive: "D:\\", label: "Projects", desc: "5 active builds · 4 live", icon: "folder" },
   { id: "ai-lab", drive: "E:\\", label: "AI Lab", desc: "Experiments & Oracle toy", icon: "ai-lab" },
   { id: "workshop", drive: "F:\\", label: "The Workshop", desc: "Making things with hands", icon: "workshop" },
@@ -215,36 +215,34 @@ export function MyComputerWindow({ onOpenApp, onTriggerError }: MyComputerWindow
                 </div>
               </div>
 
-              {/* Right Integrated Visual Desk Column */}
+              {/* Right Column: Authentic Career Snapshot + Ship Note + Now Playing (No fake desk photo!) */}
               <div className="space-y-5">
-                {/* Large Archival Desk Photo */}
-                <div className="bg-[#f8f4ec] border-2 border-[#1e1914] shadow-[5px_6px_0_rgba(23,19,16,0.14)] p-3">
-                  <button
-                    type="button"
-                    onClick={() => onOpenApp("photo-viewer")}
-                    className="block w-full text-left group"
-                  >
-                    <div className="overflow-hidden border border-[#857b6e]">
-                      <img
-                        src="/images/retro-desk.jpg"
-                        alt="Armaan's San Francisco desk archive"
-                        className="w-full h-[215px] object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="mt-3 flex items-center justify-between gap-2">
-                      <div>
-                        <div className="text-[14.5px] font-bold text-[#171310]">
-                          San Francisco Desk Archive
-                        </div>
-                        <div className="font-mono-retro text-[12px] text-[#5c5246]">
-                          SF_DESK_98.JPG
-                        </div>
+                {/* At a Glance Career Snapshot */}
+                <div className="bg-[#f8f4ec] border-2 border-[#1e1914] shadow-[5px_6px_0_rgba(23,19,16,0.14)] p-5 space-y-3.5">
+                  <div className="flex items-center justify-between gap-2 border-b border-[#dfd7ca] pb-2.5">
+                    <span className="font-mono-retro text-[12px] font-bold uppercase tracking-wider text-[#103bb5]">
+                      SNAPSHOT.SYS
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onOpenApp("work")}
+                      className="text-[13px] font-bold text-[#103bb5] hover:underline"
+                    >
+                      Full Timeline →
+                    </button>
+                  </div>
+                  <dl className="space-y-3">
+                    {PROFILE.snapshotHighlights.map((item) => (
+                      <div key={item.label}>
+                        <dt className="font-mono-retro text-[11.5px] uppercase tracking-wider text-[#665b4e] font-semibold">
+                          {item.label}
+                        </dt>
+                        <dd className="text-[14.5px] font-semibold text-[#171310] leading-snug mt-0.5">
+                          {item.value}
+                        </dd>
                       </div>
-                      <span className="win-btn px-3 py-1 text-[13px] font-semibold text-[#103bb5] shrink-0">
-                        Zoom ↗
-                      </span>
-                    </div>
-                  </button>
+                    ))}
+                  </dl>
                 </div>
 
                 {/* Warm Ship Note */}
@@ -257,7 +255,7 @@ export function MyComputerWindow({ onOpenApp, onTriggerError }: MyComputerWindow
                   </p>
                   <div className="pt-1 flex items-center justify-between">
                     <span className="text-[13.5px] font-bold text-[#b4532e]">
-                      — Ship, Ship, Ship!
+                      — {PROFILE.shipMotto}
                     </span>
                     <button
                       type="button"

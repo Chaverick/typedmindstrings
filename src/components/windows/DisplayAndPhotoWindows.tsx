@@ -139,16 +139,10 @@ export function DisplayPropertiesWindow({
 export function PhotoViewerWindow() {
   const photos = [
     {
-      file: "SF_DESK_98.JPG",
-      src: "/images/retro-desk.jpg",
-      caption:
-        "San Francisco golden hour — vintage CRT mood, stoneware mug, notebook sketches & vibe-coding bench.",
-    },
-    {
       file: "WORKSHOP_CLAY.JPG",
       src: "/images/workshop-craft.jpg",
       caption:
-        "From The Workshop — raw stoneware ceramic bowls & mechanical drawings on wood.",
+        "From The Workshop — stoneware ceramic bowls & tactile craft inspiration.",
     },
     {
       file: "SF_HORIZON_WALLPAPER.BMP",

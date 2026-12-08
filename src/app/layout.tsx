@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Armaan Shahanshah — typedmindstrings OS 98",
   description:
-    "Welcome to Armaan Shahanshah's personal computer. Product Manager in YouTube Trust & Safety, AI tinkerer, maker, and explorer based in San Francisco.",
+    "Welcome to Armaan Shahanshah's personal computer. Senior Product Manager in YouTube Trust & Safety with 10+ years building 0→1 safety and security systems. Based in San Francisco.",
   openGraph: {
     title: "Armaan Shahanshah — typedmindstrings OS 98",
     description:

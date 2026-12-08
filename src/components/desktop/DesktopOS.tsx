@@ -701,67 +701,35 @@ export function DesktopOS() {
         {/* ================= DESKTOP WALLPAPER STAGE (VISIBLE WHEN WINDOWS MINIMIZED) ================= */}
         {showArtifacts && !anyVisibleWindow && (
           <div className="hidden md:flex fixed left-[310px] right-8 top-10 bottom-24 z-[3] items-center justify-center pointer-events-none">
-            <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-7 max-w-3xl">
-              <motion.div
-                whileHover={{ rotate: 0, y: -4 }}
-                initial={{ opacity: 0, rotate: -1.5, scale: 0.96 }}
-                animate={{ opacity: 1, rotate: -1.5, scale: 1 }}
-                className="w-80 bg-[#fffefb] border-2 border-[#1e1914] shadow-[8px_10px_0_rgba(23,19,16,0.2)] p-3.5"
-              >
+            <motion.div
+              initial={{ opacity: 0, rotate: 0.8, scale: 0.96 }}
+              animate={{ opacity: 1, rotate: 0.8, scale: 1 }}
+              className="pointer-events-auto w-96 bg-[#fbf0b3] border-2 border-[#857b6e] shadow-[8px_10px_0_rgba(23,19,16,0.18)] p-6 space-y-3.5"
+            >
+              <div className="font-mono-retro text-[12px] font-bold text-[#5c4e1f]">
+                📌 ARMAAN&apos;S DESKTOP
+              </div>
+              <p className="text-[16px] leading-relaxed text-[#2c2512] font-medium">
+                All windows minimized! Enjoy the San Francisco Y2K wallpaper — or click any app on
+                the left to dive back in.
+              </p>
+              <div className="flex items-center gap-2.5 pt-1">
                 <button
                   type="button"
-                  onClick={() => openApp("photo-viewer")}
-                  className="block w-full text-left"
+                  onClick={() => openApp("my-computer")}
+                  className="win-btn-primary px-4 py-2 text-[14px] font-semibold"
                 >
-                  <img
-                    src="/images/retro-desk.jpg"
-                    alt="San Francisco Studio Archive"
-                    className="w-full h-48 object-cover border border-[#857b6e]"
-                  />
-                  <div className="mt-3 flex items-center justify-between">
-                    <div>
-                      <div className="text-[15px] font-bold text-[#171310]">SF Desk Archive</div>
-                      <div className="font-mono-retro text-[12px] text-[#52493f]">
-                        SF_DESK_98.JPG
-                      </div>
-                    </div>
-                    <span className="win-btn px-3 py-1 text-[13px] font-semibold text-[#103bb5]">
-                      Open ↗
-                    </span>
-                  </div>
+                  Open My Computer
                 </button>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, rotate: 1.5, scale: 0.96 }}
-                animate={{ opacity: 1, rotate: 1.5, scale: 1 }}
-                className="w-80 bg-[#fbf0b3] border-2 border-[#857b6e] shadow-[8px_10px_0_rgba(23,19,16,0.18)] p-5 space-y-3"
-              >
-                <div className="font-mono-retro text-[12px] font-bold text-[#5c4e1f]">
-                  📌 ARMAAN&apos;S DESKTOP
-                </div>
-                <p className="text-[16px] leading-relaxed text-[#2c2512] font-medium">
-                  All windows minimized! Enjoy the San Francisco Y2K wallpaper — or click any app
-                  on the left to dive back in.
-                </p>
-                <div className="flex items-center gap-2 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => openApp("my-computer")}
-                    className="win-btn-primary px-3.5 py-2 text-[13.5px] font-semibold"
-                  >
-                    Open My Computer
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => openApp("display")}
-                    className="win-btn px-3.5 py-2 text-[13.5px] font-semibold"
-                  >
-                    🎨 Wallpaper
-                  </button>
-                </div>
-              </motion.div>
-            </div>
+                <button
+                  type="button"
+                  onClick={() => openApp("display")}
+                  className="win-btn px-4 py-2 text-[14px] font-semibold"
+                >
+                  🎨 Wallpaper
+                </button>
+              </div>
+            </motion.div>
           </div>
         )}
 
