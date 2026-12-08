@@ -12,11 +12,10 @@ Personal interactive Windows 98 × Y2K desktop website for **Armaan Shahanshah**
 ## Quick Content Editing Guide
 All personal copy and structured items live in `src/data/`:
 
-- `src/data/profile.ts` — Name, bio, Start Menu summary, social handles (`LinkedIn`, `X`, `Threads`, `Instagram`, `GitHub`, `Book Time`), wallpapers, and system notifications
+- `src/data/profile.ts` — Name, bio, Start Menu summary, social handles (`LinkedIn`, `X`, `Threads`, `Instagram`, `GitHub`, `Pay It Forward`), wallpapers, and system notifications
 - `src/data/work.ts` — Career chapters (`WORK.EXE`) and PM principles
-- `src/data/projects.ts` — `Projects` folder items, `AI Lab` experiments, `The Workshop` shelf, and `Recycle Bin` lessons
-- `src/data/notes.ts` — `Notepad` essays and drafts
-- `public/images/` — Swap `sf-y2k-wallpaper.jpg`, `retro-desk.jpg`, or `workshop-craft.jpg` with your own photos anytime
+- `src/data/projects.ts` — Merged `Projects & AI Lab` items, `Quick Q&A`, and `Recycle Bin` lessons
+- `public/images/` — Swap `sf-y2k-wallpaper.jpg` with your own wallpaper anytime
 
 ## Local Development
 ```bash

@@ -24,10 +24,7 @@ import { BsodOverlay, RetroDialog } from "@/components/desktop/RetroOverlays";
 import { MyComputerWindow } from "@/components/windows/MyComputerWindow";
 import { WorkWindow } from "@/components/windows/WorkWindow";
 import { ProjectsWindow } from "@/components/windows/ProjectsWindow";
-import { AiLabWindow } from "@/components/windows/AiLabWindow";
-import { WorkshopWindow } from "@/components/windows/WorkshopWindow";
 import { InternetExplorerWindow } from "@/components/windows/InternetExplorerWindow";
-import { NotepadWindow } from "@/components/windows/NotepadWindow";
 import { RecycleBinWindow } from "@/components/windows/RecycleBinWindow";
 import { ContactWindow } from "@/components/windows/ContactWindow";
 import { TerminalWindow } from "@/components/windows/TerminalWindow";
@@ -43,10 +40,8 @@ interface SidebarAppConfig extends DesktopIconConfig {
 const PRIMARY_APPS: SidebarAppConfig[] = [
   { id: "ic-computer", label: "My Computer", subtitle: "About Armaan", appId: "my-computer", iconType: "computer", col: 0, row: 0 },
   { id: "ic-work", label: "WORK.EXE", subtitle: "YouTube Trust & Safety", appId: "work", iconType: "work", col: 0, row: 1 },
-  { id: "ic-projects", label: "Projects", subtitle: "Apps & GitHub builds", appId: "projects", iconType: "folder", col: 0, row: 2 },
-  { id: "ic-ai", label: "AI Lab", subtitle: "Prototypes & vibe coding", appId: "ai-lab", iconType: "ai-lab", col: 0, row: 3 },
-  { id: "ic-workshop", label: "The Workshop", subtitle: "Pottery & hands-on", appId: "workshop", iconType: "workshop", col: 0, row: 4 },
-  { id: "ic-notepad", label: "Notepad", subtitle: "Notes & mindstrings", appId: "notepad", iconType: "notepad", col: 0, row: 5 },
+  { id: "ic-projects", label: "Projects & AI Lab", subtitle: "Live apps & experiments", appId: "projects", iconType: "ai-lab", col: 0, row: 2 },
+  { id: "ic-contact", label: "Pay It Forward", subtitle: "Book time & contact", appId: "contact", iconType: "contact", col: 0, row: 3 },
 ];
 
 const SOCIAL_ICONS: DesktopIconConfig[] = [
@@ -57,7 +52,7 @@ const SOCIAL_ICONS: DesktopIconConfig[] = [
 ];
 
 const UTILITY_ICONS: DesktopIconConfig[] = [
-  { id: "ic-contact", label: "Contact", appId: "contact", iconType: "contact", col: 0, row: 0 },
+  { id: "ic-ie", label: "Browser", appId: "ie-browser", iconType: "ie", col: 0, row: 0 },
   { id: "ic-terminal", label: "MS-DOS", appId: "terminal", iconType: "terminal", col: 1, row: 0 },
   { id: "ic-recycle", label: "Recycle", appId: "recycle-bin", iconType: "recycle", col: 2, row: 0 },
 ];
@@ -65,11 +60,8 @@ const UTILITY_ICONS: DesktopIconConfig[] = [
 const APP_ICON_MAP: Record<AppId, Parameters<typeof PixelIcon>[0]["type"]> = {
   "my-computer": "computer",
   work: "work",
-  projects: "folder",
-  "ai-lab": "ai-lab",
-  workshop: "workshop",
+  projects: "ai-lab",
   "ie-browser": "ie",
-  notepad: "notepad",
   "recycle-bin": "recycle",
   contact: "contact",
   terminal: "terminal",
@@ -80,19 +72,15 @@ const APP_ICON_MAP: Record<AppId, Parameters<typeof PixelIcon>[0]["type"]> = {
 const APP_META: Array<{ id: AppId; title: string; cascadeIdx: number }> = [
   { id: "my-computer", title: "My Computer — Armaan Shahanshah", cascadeIdx: 0 },
   { id: "work", title: "WORK.EXE — PM & Trust & Safety", cascadeIdx: 1 },
-  { id: "projects", title: "C:\\ARMAAN\\PROJECTS", cascadeIdx: 2 },
-  { id: "ai-lab", title: "AI Lab — Experiments & Vibe Coding", cascadeIdx: 1 },
-  { id: "workshop", title: "The Workshop — Hands-On Archive", cascadeIdx: 2 },
+  { id: "projects", title: "Projects & AI Lab — Live Apps & Experiments", cascadeIdx: 2 },
   { id: "ie-browser", title: "Internet Explorer 98 — Social Portals", cascadeIdx: 1 },
-  { id: "notepad", title: "Notepad — MINDSTRINGS.TXT", cascadeIdx: 2 },
   { id: "recycle-bin", title: "Recycle Bin — Lessons Learned", cascadeIdx: 2 },
-  { id: "contact", title: "Contact — Reach Armaan", cascadeIdx: 1 },
+  { id: "contact", title: "Pay It Forward & Contact — Armaan", cascadeIdx: 1 },
   { id: "terminal", title: "MS-DOS Prompt — C:\\ARMAAN>", cascadeIdx: 2 },
   { id: "display", title: "Display Properties — Desktop & Wallpaper", cascadeIdx: 1 },
-  { id: "photo-viewer", title: "Imaging — Archive Photo Viewer", cascadeIdx: 1 },
+  { id: "photo-viewer", title: "Imaging — Wallpaper Viewer", cascadeIdx: 1 },
 ];
 
-/** Computes generous, viewport-filling window geometry so windows NEVER look tiny on wide monitors */
 function computeWorkspaceWindowRect(vw: number, vh: number, cascadeIdx = 0) {
   const leftRail = vw >= 1024 ? 304 : 268;
   const taskbarH = 56;
@@ -103,11 +91,9 @@ function computeWorkspaceWindowRect(vw: number, vh: number, cascadeIdx = 0) {
   const availW = Math.max(600, vw - leftRail - rightMargin);
   const availH = Math.max(520, vh - taskbarH - topMargin - bottomMargin);
 
-  // Fill ~94-98% of the workspace right of the left rail (capped cleanly on ultrawides)
   const width = Math.min(1440, Math.round(availW - cascadeIdx * 18));
   const height = Math.min(940, Math.round(availH - cascadeIdx * 16));
 
-  // Center gracefully inside the workspace area to the right of the left rail
   const x = leftRail + Math.max(0, Math.floor((availW - width) / 2)) + cascadeIdx * 10;
   const y = topMargin + Math.max(0, Math.floor((availH - height) / 2)) + cascadeIdx * 8;
 
@@ -162,7 +148,6 @@ export function DesktopOS() {
 
   const konamiBuffer = useRef<string[]>([]);
 
-  // Size windows dynamically to the user's real viewport on mount & resize
   useEffect(() => {
     try {
       if (sessionStorage.getItem("typedmindstrings_booted") === "1") {
@@ -200,7 +185,6 @@ export function DesktopOS() {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  // Idle screensaver (2 minutes of inactivity)
   useEffect(() => {
     if (booting || screensaverActive || bsodActive) return;
     let idleTimer: ReturnType<typeof setTimeout>;
@@ -220,7 +204,6 @@ export function DesktopOS() {
     };
   }, [booting, screensaverActive, bsodActive]);
 
-  // Konami Code + Escape handler
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (bsodActive) {
@@ -375,7 +358,7 @@ export function DesktopOS() {
     retroSound.play("notify");
     setDialog({
       title: "System Diagnostics Complete",
-      message: "All systems nominal: Curiosity 100%, Spam Shield Active, Coffee Level Low.",
+      message: "All systems nominal: Curiosity 100%, Safety Shield Active, Coffee Level Low.",
       detail: "Tip: Open MS-DOS Prompt and type 'bsod' if you want to see something dramatic.",
       variant: "info",
     });
@@ -387,7 +370,7 @@ export function DesktopOS() {
       title: "Shut Down TYPEDMINDSTRINGS 98",
       message: "It is now safe to close your browser tab...",
       detail:
-        "Just kidding — stay and poke around! Or book 30 minutes on Armaan's calendar before you head out.",
+        "Just kidding — stay and poke around! Or book a Pay It Forward slot on Armaan's calendar before you head out.",
       variant: "warning",
     });
   };
@@ -429,14 +412,8 @@ export function DesktopOS() {
         return <WorkWindow />;
       case "projects":
         return <ProjectsWindow />;
-      case "ai-lab":
-        return <AiLabWindow />;
-      case "workshop":
-        return <WorkshopWindow />;
       case "ie-browser":
         return <InternetExplorerWindow initialTab={ieTab} />;
-      case "notepad":
-        return <NotepadWindow />;
       case "recycle-bin":
         return <RecycleBinWindow onAttemptEmpty={triggerRecycleError} />;
       case "contact":
@@ -537,7 +514,7 @@ export function DesktopOS() {
                 rel="noopener noreferrer"
                 className="win-btn px-4 py-2.5 text-[14.5px] font-semibold text-[#103bb5]"
               >
-                📅 Book Time ↗
+                📅 Pay It Forward ↗
               </a>
             </div>
           </div>
@@ -604,9 +581,9 @@ export function DesktopOS() {
         {/* ================= DESKTOP LEFT EXPLORER RAIL (>=768px) ================= */}
         <aside
           aria-label="Desktop Navigation"
-          className="hidden md:flex fixed left-5 top-5 bottom-[72px] z-[5] w-[240px] lg:w-[268px] flex-col gap-4 overflow-y-auto win-scroll pr-1"
+          className="hidden md:flex fixed left-5 top-5 bottom-[72px] z-[5] w-[240px] lg:w-[268px] flex-col gap-5 overflow-y-auto win-scroll pr-1"
         >
-          {/* Section 1: Core Worlds (Spacious single-column rows — zero truncation!) */}
+          {/* Section 1: Core Worlds */}
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[#171310]/90 text-[#fffefb] text-[11.5px] font-bold tracking-wider uppercase">
               <span className="text-[#c5ff4a]">01</span>
@@ -620,15 +597,15 @@ export function DesktopOS() {
                     key={icon.id}
                     type="button"
                     onClick={() => openApp(icon.appId, icon.socialTab)}
-                    className={`group px-3.5 py-2.5 flex items-center gap-3 text-left transition-all duration-150 ${
+                    className={`group px-3.5 py-3 flex items-center gap-3 text-left transition-all duration-150 ${
                       active
                         ? "win-btn-primary"
                         : "win-btn bg-[#fffefb]/95 hover:translate-x-0.5"
                     }`}
                   >
-                    <PixelIcon type={icon.iconType} size={32} className="shrink-0" />
+                    <PixelIcon type={icon.iconType} size={34} className="shrink-0" />
                     <div className="min-w-0 flex-1">
-                      <div className="text-[15px] font-bold leading-tight truncate">
+                      <div className="text-[15.5px] font-bold leading-tight truncate">
                         {icon.label}
                       </div>
                       <div
@@ -642,6 +619,17 @@ export function DesktopOS() {
                   </button>
                 );
               })}
+
+              {/* Direct Pay It Forward Calendar CTA */}
+              <a
+                href={PROFILE.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="win-btn px-3.5 py-2.5 flex items-center justify-between gap-2 text-[14px] font-bold text-[#103bb5] bg-[#f4f8ff]"
+              >
+                <span>📅 Book Pay It Forward</span>
+                <span>↗</span>
+              </a>
             </div>
           </div>
 
@@ -884,27 +872,22 @@ export function DesktopOS() {
         }}
       />
 
-      {/* Optional Subtle CRT Scanlines */}
       {crtEnabled && <div className="crt-overlay fixed inset-0 z-[920]" />}
 
-      {/* Retro Error / Info Modal */}
       <AnimatePresence>
         {dialog && <RetroDialog dialog={dialog} onClose={() => setDialog(null)} />}
       </AnimatePresence>
 
-      {/* Screensaver */}
       <AnimatePresence>
         {screensaverActive && (
           <Screensaver onDismiss={() => setScreensaverActive(false)} />
         )}
       </AnimatePresence>
 
-      {/* Friendly BSOD Easter Egg */}
       <AnimatePresence>
         {bsodActive && <BsodOverlay onDismiss={() => setBsodActive(false)} />}
       </AnimatePresence>
 
-      {/* Windows 98 Startup Sequence */}
       <AnimatePresence>
         {booting && <StartupScreen onComplete={finishBoot} />}
       </AnimatePresence>

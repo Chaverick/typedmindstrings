@@ -10,7 +10,7 @@ export function ContactWindow() {
 
   const handleCopyDraft = () => {
     const composed = `Hey Armaan! ${name ? `I'm ${name}. ` : ""}${
-      note || "Loved exploring your Windows 98 website — would love to connect!"
+      note || "Loved exploring your website — would love to connect!"
     }`;
     navigator.clipboard?.writeText(composed).catch(() => {});
     setCopied(true);
@@ -20,14 +20,16 @@ export function ContactWindow() {
   return (
     <div className="flex flex-col h-full min-h-0 overflow-y-auto win-scroll win-sunken bg-[#fffefb] p-6 sm:p-8 selectable-text">
       <div className="max-w-4xl mx-auto w-full space-y-6">
-        {/* Primary CTA */}
+        {/* Primary CTA: Pay It Forward Appointments */}
         <div className="bg-[#103bb5] text-[#ffffff] p-6 border-2 border-[#1e1914] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="font-pixel text-[11px] text-[#c5ff4a]">FASTEST WAY TO REACH ME</div>
-            <h2 className="text-2xl font-bold mt-1.5">Grab time on my calendar</h2>
-            <p className="text-[15.5px] text-[#dbe7ff] mt-1">
-              Happy to chat Product Management, YouTube Trust &amp; Safety, AI tinkering, or SF
-              coffee.
+            <div className="font-pixel text-[11px] text-[#c5ff4a]">
+              PAY IT FORWARD APPOINTMENTS
+            </div>
+            <h2 className="text-2xl font-bold mt-1.5">Book time on my calendar</h2>
+            <p className="text-[15.5px] text-[#dbe7ff] mt-1 max-w-xl leading-relaxed">
+              I keep open Pay It Forward slots for chats on Product Management, Trust &amp; Safety,
+              AI tinkering, or navigating tech careers and SF life.
             </p>
           </div>
           <a
@@ -36,7 +38,7 @@ export function ContactWindow() {
             rel="noopener noreferrer"
             className="win-btn px-5 py-3 text-[15px] font-bold text-[#171310] text-center shrink-0"
           >
-            📅 Book Time ↗
+            📅 Book Pay It Forward ↗
           </a>
         </div>
 

@@ -77,38 +77,12 @@ export function PixelIcon({ type, size = 36, className = "" }: PixelIconProps) {
         </svg>
       );
 
-    case "workshop":
-      return (
-        <svg {...common}>
-          <rect x="5" y="16" width="22" height="11" rx="2" fill="#C6714B" stroke="#221C16" strokeWidth="2" />
-          <rect x="7" y="14" width="18" height="4" fill="#E0946E" stroke="#221C16" strokeWidth="1.5" />
-          <rect x="9" y="19" width="14" height="2" fill="#F5D7C4" />
-          <rect x="11" y="5" width="4" height="10" fill="#B5AA99" stroke="#221C16" strokeWidth="1.5" />
-          <rect x="8" y="4" width="10" height="4" fill="#6F675C" stroke="#221C16" strokeWidth="1.5" />
-          <rect x="20" y="6" width="3" height="9" fill="#E8B954" stroke="#221C16" strokeWidth="1.5" />
-        </svg>
-      );
-
     case "ie":
       return (
         <svg {...common}>
           <circle cx="16" cy="16" r="11" fill="#2266E3" stroke="#221C16" strokeWidth="2" />
           <ellipse cx="16" cy="16" rx="14" ry="5" transform="rotate(-24 16 16)" stroke="#F5C84B" strokeWidth="2.4" fill="none" />
           <path d="M12 12 H21 V15 H15 V16.5 H20 V19 H15 V20.5 H21 V23 H12 Z" fill="#FFFDF8" />
-        </svg>
-      );
-
-    case "notepad":
-      return (
-        <svg {...common}>
-          <rect x="6" y="4" width="20" height="24" fill="#FAF6EB" stroke="#221C16" strokeWidth="2" />
-          <rect x="6" y="4" width="20" height="5" fill="#2D6FF5" stroke="#221C16" strokeWidth="1.5" />
-          <rect x="9" y="2" width="2" height="4" fill="#221C16" />
-          <rect x="15" y="2" width="2" height="4" fill="#221C16" />
-          <rect x="21" y="2" width="2" height="4" fill="#221C16" />
-          <rect x="9" y="12" width="14" height="2" fill="#7A7062" />
-          <rect x="9" y="16" width="11" height="2" fill="#7A7062" />
-          <rect x="9" y="20" width="13" height="2" fill="#B85C38" />
         </svg>
       );
 

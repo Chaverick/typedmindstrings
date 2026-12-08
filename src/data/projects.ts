@@ -14,25 +14,9 @@ export interface ProjectItem {
   archived?: boolean;
 }
 
-export interface AiExperiment {
-  id: string;
-  code: string;
-  title: string;
-  status: "LIVE" | "R&D" | "SHIPPED";
-  summary: string;
-  details: string;
-  liveUrl?: string;
-  repoUrl?: string;
-  tags: string[];
-}
-
-export interface WorkshopEntry {
-  id: string;
-  title: string;
-  medium: string;
-  status: string;
-  story: string;
-  note: string;
+export interface OracleItem {
+  q: string;
+  a: string;
 }
 
 export interface RecycleBinItem {
@@ -118,7 +102,7 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       "This very personal website — built to feel like sitting down at my desk and poking around my computer instead of scrolling a traditional resume.",
     highlights: [
-      "Browse my work, side projects, AI experiments, hands-on workshop, and notes through interactive windows",
+      "Browse my work, side projects, AI experiments, and socials through interactive desktop windows",
       "Switch wallpapers (or preview your own photo), open a working retro command prompt, and find a few hidden Easter eggs",
     ],
     whyBuilt:
@@ -184,87 +168,22 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
-export const AI_EXPERIMENTS: AiExperiment[] = [
+export const ORACLE_QA: OracleItem[] = [
   {
-    id: "exp-still-rhythm",
-    code: "LAB-01",
-    title: "Still Rhythm — Calm Workday Companion",
-    status: "LIVE",
-    summary:
-      "A completely private desk companion for eyebrow awareness, guided breathing resets, sitting/standing balance, and plain-English next-day summaries.",
-    details:
-      "Explores how personal AI can feel calming and respectful rather than intrusive — keeping every single video frame strictly on your own computer.",
-    liveUrl: "https://chaverick.github.io/Still-Rhythm/",
-    repoUrl: "https://github.com/Chaverick/Still-Rhythm",
-    tags: ["Private & Local", "Habits & Posture", "Calm Tech"],
+    q: "Why build a Windows 98 website in 2026?",
+    a: "Because the early internet felt personal and weird in the best way. Opening someone's website should feel like poking around their desk, not reading a PDF resume.",
   },
   {
-    id: "exp-corridor",
-    code: "LAB-02",
-    title: "Corridor — Stress-Free International Flight Search",
-    status: "LIVE",
-    summary:
-      "Search live flights across entire countries, flexible date ranges, and visa-friendly layovers in one calm screen instead of 10 noisy tabs.",
-    details:
-      "Built end-to-end to solve a real personal headache — planning international trips across multiple departure cities and date offsets cleanly.",
-    liveUrl: "https://chaverick.github.io/corridor-flights/",
-    repoUrl: "https://github.com/Chaverick/corridor-flights",
-    tags: ["Travel Tool", "Live Flights", "Built End-to-End"],
+    q: "What excites you most about AI right now?",
+    a: "Building calm, private tools for everyday life — like gentle habit & posture companions (Still & Still Rhythm), stress-free flight search (Corridor), and exploring quieter ways to talk to AI.",
   },
   {
-    id: "exp-still-pwa",
-    code: "LAB-03",
-    title: "Still — Gentle Habit Awareness for iPad",
-    status: "LIVE",
-    summary:
-      "An offline, judgment-free iPad and desktop companion that gently helps interrupt eyebrow-plucking urges with soft cues and 60-second resets.",
-    details:
-      "Focuses on compassionate habit design, privacy-first silhouette preview, and reliable offline use right beside your desk.",
-    liveUrl: "https://chaverick.github.io/Still/",
-    repoUrl: "https://github.com/Chaverick/Still",
-    tags: ["iPad Ready", "Habit Support", "100% Private"],
+    q: "What's your motto when building?",
+    a: "Faster is better, safer is best — and Ship, Ship, Ship! If you wait until a personal project feels 'ready', it dies in a private folder forever.",
   },
   {
-    id: "exp-subvocal",
-    code: "LAB-04",
-    title: "Silent Voice & Lip-Reading Interface",
-    status: "R&D",
-    summary:
-      "Exploring how to talk to AI assistants quietly without speaking out loud — using camera lip-reading or subtle silent speech cues.",
-    details:
-      "Early research sandbox exploring quieter, more natural ways to interact with personal AI in shared spaces.",
-    repoUrl: "https://github.com/Chaverick/Sub-vocalization",
-    tags: ["Silent Input", "Voice UX", "Early Idea"],
-  },
-];
-
-export const WORKSHOP_ENTRIES: WorkshopEntry[] = [
-  {
-    id: "pottery",
-    title: "Wheel-Throwing & Stoneware",
-    medium: "Clay · San Francisco Studio",
-    status: "TACTILE_FAVORITE",
-    story:
-      "There's something grounding about stepping away from screens, centering three pounds of wet clay on a spinning wheel, messing it up twice, starting over, and walking away with an imperfect bowl you actually made.",
-    note: "Swap in your own photos anytime in public/images/workshop-craft.jpg",
-  },
-  {
-    id: "fitness-comeback",
-    title: "The Back-Injury Fitness Comeback",
-    medium: "Strength · Mobility · Patience",
-    status: "IN_PROGRESS",
-    story:
-      "Rebuilding strength and consistency after a back injury has been its own long-horizon product problem: respecting constraints, tracking tiny gains, and refusing to rush the fundamentals.",
-    note: "Editable log in src/data/projects.ts",
-  },
-  {
-    id: "physical-tinkering",
-    title: "Bench Builds & Hands-On Experiments",
-    medium: "Hardware · Everyday Objects",
-    status: "OPEN_BENCH",
-    story:
-      "Placeholder shelf for upcoming physical builds, desk setups, sketches, and weekend tinkering projects that don't live inside a browser window.",
-    note: "Add new workshop entries anytime in src/data/projects.ts",
+    q: "What are Pay It Forward appointments?",
+    a: "Open slots on my calendar for anyone looking for honest advice on Product Management, Trust & Safety, moving to SF, or navigating tech careers — grab a slot anytime!",
   },
 ];
 

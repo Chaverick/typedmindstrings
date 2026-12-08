@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Armaan Shahanshah — typedmindstrings OS 98",
     description:
-      "Explore Armaan's interactive Windows 98 personal desktop: Trust & Safety work, AI Lab prototypes, Projects, The Workshop, Notepad, and socials.",
+      "Explore Armaan's interactive Windows 98 personal desktop: Trust & Safety work, Projects & AI Lab, Social Profiles, and Pay It Forward office hours.",
     url: "https://typedmindstrings.com",
     siteName: "typedmindstrings",
     type: "website",

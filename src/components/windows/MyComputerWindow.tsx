@@ -25,21 +25,21 @@ const FEATURED_DESTINATIONS: Array<{
   },
   {
     id: "projects",
-    title: "Projects",
-    desc: "Calm flight search, private habit companions, and other personal tools I've built.",
-    icon: "folder",
-  },
-  {
-    id: "ai-lab",
-    title: "AI Lab",
-    desc: "Private desk companions, travel tools, and quiet AI experiments.",
+    title: "Projects & AI Lab",
+    desc: "Calm flight search, private habit companions, quiet AI ideas & quick Q&A.",
     icon: "ai-lab",
   },
   {
-    id: "workshop",
-    title: "The Workshop",
-    desc: "Pottery wheel-throwing, making with hands, and fitness comeback.",
-    icon: "workshop",
+    id: "ie-browser",
+    title: "Social Profiles",
+    desc: "LinkedIn, X (@MindString), Threads, Instagram, and GitHub in one browser.",
+    icon: "ie",
+  },
+  {
+    id: "contact",
+    title: "Pay It Forward & Contact",
+    desc: "Grab an open Pay It Forward slot on my calendar or send a quick message.",
+    icon: "contact",
   },
 ];
 
@@ -51,14 +51,11 @@ const ALL_DRIVES: Array<{
   icon: Parameters<typeof PixelIcon>[0]["type"];
 }> = [
   { id: "work", drive: "C:\\", label: "WORK.EXE", desc: "6 chapters · Sr. PM @ YouTube", icon: "work" },
-  { id: "projects", drive: "D:\\", label: "Projects", desc: "5 active builds · 4 live", icon: "folder" },
-  { id: "ai-lab", drive: "E:\\", label: "AI Lab", desc: "Experiments & Oracle toy", icon: "ai-lab" },
-  { id: "workshop", drive: "F:\\", label: "The Workshop", desc: "Making things with hands", icon: "workshop" },
+  { id: "projects", drive: "D:\\", label: "Projects & AI Lab", desc: "5 active builds · 4 live apps", icon: "ai-lab" },
   { id: "ie-browser", drive: "W:\\", label: "Social Portals", desc: "LinkedIn, X, Threads, Instagram", icon: "ie" },
-  { id: "notepad", drive: "N:\\", label: "Notepad", desc: "Essays & live scratchpad", icon: "notepad" },
+  { id: "contact", drive: "M:\\", label: "Pay It Forward / Contact", desc: "Book time or send a note", icon: "contact" },
   { id: "terminal", drive: "Z:\\", label: "MS-DOS Prompt", desc: "Interactive CLI & Easter eggs", icon: "terminal" },
   { id: "recycle-bin", drive: "R:\\", label: "Recycle Bin", desc: "Abandoned ideas & lessons", icon: "recycle" },
-  { id: "contact", drive: "M:\\", label: "Contact", desc: "Book time or send a note", icon: "contact" },
 ];
 
 export function MyComputerWindow({ onOpenApp, onTriggerError }: MyComputerWindowProps) {
@@ -71,7 +68,7 @@ export function MyComputerWindow({ onOpenApp, onTriggerError }: MyComputerWindow
         {(
           [
             { id: "about", label: "Overview" },
-            { id: "drives", label: "All Folders (9)" },
+            { id: "drives", label: "All Folders (6)" },
             { id: "specs", label: "System Specs" },
           ] as const
         ).map((t) => {
@@ -107,7 +104,7 @@ export function MyComputerWindow({ onOpenApp, onTriggerError }: MyComputerWindow
             rel="noopener noreferrer"
             className="win-btn-primary px-4 py-2 text-[14.5px] font-semibold"
           >
-            📅 Book Time ↗
+            📅 Book Pay It Forward ↗
           </a>
         </div>
       </div>
@@ -161,7 +158,7 @@ export function MyComputerWindow({ onOpenApp, onTriggerError }: MyComputerWindow
                       onClick={() => setTab("drives")}
                       className="text-[14.5px] font-bold text-[#103bb5] hover:underline"
                     >
-                      View all 9 folders →
+                      View all folders →
                     </button>
                   </div>
 
@@ -215,9 +212,9 @@ export function MyComputerWindow({ onOpenApp, onTriggerError }: MyComputerWindow
                 </div>
               </div>
 
-              {/* Right Column: Authentic Career Snapshot + Ship Note + Now Playing (No fake desk photo!) */}
+              {/* Right Column: Tight Snapshot + Pay It Forward Booking Card + Now Playing */}
               <div className="space-y-5">
-                {/* At a Glance Career Snapshot */}
+                {/* Clean Snapshot */}
                 <div className="bg-[#f8f4ec] border-2 border-[#1e1914] shadow-[5px_6px_0_rgba(23,19,16,0.14)] p-5 space-y-3.5">
                   <div className="flex items-center justify-between gap-2 border-b border-[#dfd7ca] pb-2.5">
                     <span className="font-mono-retro text-[12px] font-bold uppercase tracking-wider text-[#103bb5]">
@@ -245,25 +242,35 @@ export function MyComputerWindow({ onOpenApp, onTriggerError }: MyComputerWindow
                   </dl>
                 </div>
 
+                {/* Pay It Forward Booking Card */}
+                <div className="bg-[#103bb5] text-[#ffffff] border-2 border-[#1e1914] shadow-[5px_6px_0_rgba(23,19,16,0.16)] p-5 space-y-3">
+                  <div className="font-pixel text-[10.5px] text-[#c5ff4a]">
+                    PAY IT FORWARD APPOINTMENTS
+                  </div>
+                  <p className="text-[14.5px] leading-relaxed text-[#e3ecff]">
+                    Happy to chat about Product Management, Trust &amp; Safety, AI tinkering, or
+                    navigating tech careers. Grab an open slot directly on my calendar.
+                  </p>
+                  <a
+                    href={PROFILE.bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="win-btn block text-center py-2.5 px-4 text-[14.5px] font-bold text-[#171310]"
+                  >
+                    📅 Book a Pay It Forward Slot ↗
+                  </a>
+                </div>
+
                 {/* Warm Ship Note */}
-                <div className="bg-[#fbf0b3] border-2 border-[#857b6e] shadow-[4px_5px_0_rgba(23,19,16,0.12)] p-4 space-y-2.5">
+                <div className="bg-[#fbf0b3] border-2 border-[#857b6e] shadow-[4px_5px_0_rgba(23,19,16,0.12)] p-4 space-y-2">
                   <div className="font-mono-retro text-[12px] font-bold text-[#5c4e1f]">
                     📌 NOTE_TO_VISITOR.TXT
                   </div>
-                  <p className="text-[15px] leading-relaxed text-[#2c2512]">
+                  <p className="text-[14.5px] leading-relaxed text-[#2c2512]">
                     &ldquo;{PROFILE.introParagraphs[2]}&rdquo;
                   </p>
-                  <div className="pt-1 flex items-center justify-between">
-                    <span className="text-[13.5px] font-bold text-[#b4532e]">
-                      — {PROFILE.shipMotto}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => onOpenApp("notepad")}
-                      className="text-[13.5px] font-bold text-[#103bb5] hover:underline"
-                    >
-                      Open Notepad →
-                    </button>
+                  <div className="pt-0.5 text-[13.5px] font-bold text-[#b4532e]">
+                    — {PROFILE.shipMotto}
                   </div>
                 </div>
 

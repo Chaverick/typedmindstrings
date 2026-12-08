@@ -29,16 +29,14 @@ const APP_ALIASES: Record<string, AppId> = {
   about: "my-computer",
   work: "work",
   projects: "projects",
-  ai: "ai-lab",
-  ailab: "ai-lab",
-  workshop: "workshop",
+  ai: "projects",
+  ailab: "projects",
   ie: "ie-browser",
   browser: "ie-browser",
   socials: "ie-browser",
-  notepad: "notepad",
-  notes: "notepad",
   recycle: "recycle-bin",
   contact: "contact",
+  book: "contact",
   display: "display",
   wallpaper: "display",
 };
@@ -79,9 +77,9 @@ export function TerminalWindow({
         { type: "accent", text: "Available Commands:" },
         { type: "out", text: "  whoami         — Quick summary of Armaan" },
         { type: "out", text: "  dir / ls       — List mounted desktop apps" },
-        { type: "out", text: "  open <app>     — Launch app (work, projects, ai, workshop, ie, notepad, contact, display)" },
-        { type: "out", text: "  projects       — Print public builds from GitHub" },
-        { type: "out", text: "  socials        — Print all social links" },
+        { type: "out", text: "  open <app>     — Launch app (work, projects, ie, contact, recycle, display)" },
+        { type: "out", text: "  projects       — Print active builds from GitHub" },
+        { type: "out", text: "  socials        — Print all social & Pay It Forward booking links" },
         { type: "out", text: "  ship           — Print operating philosophy" },
         { type: "out", text: "  screensaver    — Start retro starfield screensaver" },
         { type: "out", text: "  sound          — Toggle retro audio mute" },
@@ -97,12 +95,11 @@ export function TerminalWindow({
     } else if (cmd === "dir" || cmd === "ls") {
       nextLines.push(
         { type: "out", text: " Volume in drive C is TYPEDMINDSTRINGS" },
-        { type: "out", text: "  MY_COMPUTER.SYS    WORK.EXE        PROJECTS/" },
-        { type: "out", text: "  AI_LAB/            WORKSHOP/       IEXPLORE.EXE" },
-        { type: "out", text: "  NOTEPAD.EXE        RECYCLE.BIN     CONTACT.EML" }
+        { type: "out", text: "  MY_COMPUTER.SYS    WORK.EXE          PROJECTS_AI_LAB/" },
+        { type: "out", text: "  IEXPLORE.EXE       PAY_IT_FORWARD    RECYCLE.BIN" }
       );
     } else if (cmd === "projects") {
-      PROJECTS.forEach((p) => {
+      PROJECTS.filter((p) => !p.archived).forEach((p) => {
         nextLines.push({
           type: "out",
           text: `  [${p.status}] ${p.fileName.padEnd(20)} — ${p.title} (${p.year})`,
@@ -128,7 +125,7 @@ export function TerminalWindow({
       } else {
         nextLines.push({
           type: "out",
-          text: "Usage: open <work|projects|ai|workshop|ie|notepad|recycle|contact|display>",
+          text: "Usage: open <work|projects|ai|ie|recycle|contact|book|display>",
         });
       }
     } else if (cmd === "screensaver") {

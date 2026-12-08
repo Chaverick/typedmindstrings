@@ -139,12 +139,6 @@ export function DisplayPropertiesWindow({
 export function PhotoViewerWindow() {
   const photos = [
     {
-      file: "WORKSHOP_CLAY.JPG",
-      src: "/images/workshop-craft.jpg",
-      caption:
-        "From The Workshop — stoneware ceramic bowls & tactile craft inspiration.",
-    },
-    {
       file: "SF_HORIZON_WALLPAPER.BMP",
       src: "/images/sf-y2k-wallpaper.jpg",
       caption:
