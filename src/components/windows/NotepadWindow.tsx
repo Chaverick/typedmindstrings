@@ -37,11 +37,11 @@ export function NotepadWindow() {
   };
 
   return (
-    <div className="flex flex-col h-full min-h-0 gap-2">
-      <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-[245px_1fr] gap-2.5">
+    <div className="flex flex-col h-full min-h-0">
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-3">
         {/* File List Sidebar */}
-        <div className="win-sunken bg-[#fdfbf6] p-2.5 overflow-y-auto win-scroll space-y-2">
-          <div className="font-mono-retro text-[11.5px] font-bold uppercase tracking-wider text-[#5c5246] px-1.5 py-1">
+        <div className="win-sunken bg-[#fffefb] p-3.5 overflow-y-auto win-scroll space-y-2.5">
+          <div className="text-[12px] font-bold uppercase tracking-wider text-[#52493f] px-1">
             C:\ARMAAN\NOTES
           </div>
           {NOTES.map((note) => {
@@ -51,36 +51,34 @@ export function NotepadWindow() {
                 key={note.id}
                 type="button"
                 onClick={() => setActiveId(note.id)}
-                className={`w-full text-left p-3 transition-all ${
-                  active ? "win-btn-primary" : "win-btn text-[#1e1812]"
+                className={`w-full text-left p-3.5 transition-all ${
+                  active ? "win-btn-primary" : "win-btn text-[#171310]"
                 }`}
               >
-                <div className="font-mono-retro text-[12px] font-bold truncate">
-                  {note.fileName}
-                </div>
+                <div className="text-[15px] font-bold leading-snug">{note.title}</div>
                 <div
-                  className={`text-[13px] truncate mt-0.5 ${
-                    active ? "text-[#d5e5ff]" : "text-[#5c5246]"
+                  className={`font-mono-retro text-[12px] truncate mt-1 ${
+                    active ? "text-[#d5e5ff]" : "text-[#52493f]"
                   }`}
                 >
-                  {note.title}
+                  {note.fileName}
                 </div>
               </button>
             );
           })}
         </div>
 
-        {/* Notepad Paper Area */}
+        {/* Paper Reading / Editing Area */}
         <div className="win-sunken bg-[#fffefb] flex flex-col min-h-0">
-          <div className="px-4 py-3 border-b-2 border-[#e6dfd2] bg-[#f4eee2] flex flex-wrap items-center justify-between gap-2">
+          <div className="px-6 py-4 border-b border-[#e5ded2] bg-[#f8f4ec] flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="text-[15px] font-bold text-[#1e1812]">{current.title}</span>
-              <span className="ml-2.5 font-mono-retro text-[12px] text-[#5c5246]">
-                ({current.date})
+              <h2 className="text-xl font-bold text-[#171310]">{current.title}</h2>
+              <span className="font-mono-retro text-[12.5px] text-[#52493f]">
+                {current.fileName} · {current.date}
               </span>
             </div>
             {isScratch && (
-              <span className="font-mono-retro text-[12px] font-semibold text-[#186830]">
+              <span className="font-mono-retro text-[13px] font-bold text-[#166534]">
                 {savedPing ? "Saved ✓" : "Live Editable"}
               </span>
             )}
@@ -91,10 +89,10 @@ export function NotepadWindow() {
               value={scratchText}
               onChange={(e) => handleScratchChange(e.target.value)}
               aria-label="Visitor Scratchpad"
-              className="flex-1 w-full p-5 bg-[#fffefb] font-mono-retro text-[14.5px] leading-[1.7] text-[#1e1812] resize-none outline-none win-scroll"
+              className="flex-1 w-full p-6 sm:p-8 bg-[#fffefb] font-mono-retro text-[16px] leading-[1.8] text-[#171310] resize-none outline-none win-scroll"
             />
           ) : (
-            <div className="flex-1 overflow-y-auto win-scroll p-5 font-mono-retro text-[14.5px] leading-[1.75] text-[#1e1812] whitespace-pre-wrap selectable-text">
+            <div className="flex-1 overflow-y-auto win-scroll p-6 sm:p-8 text-[16.5px] leading-[1.85] text-[#1e1812] whitespace-pre-wrap selectable-text max-w-3xl">
               {displayedText}
             </div>
           )}

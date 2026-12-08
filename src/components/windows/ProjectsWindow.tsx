@@ -14,19 +14,19 @@ export function ProjectsWindow() {
   const selected = visible.find((p) => p.id === selectedId) ?? visible[0] ?? PROJECTS[0];
 
   return (
-    <div className="flex flex-col h-full min-h-0 gap-2.5">
-      {/* Address & Filter Bar */}
-      <div className="flex flex-wrap items-center gap-2 px-0.5">
-        <div className="win-sunken flex-1 min-w-[200px] px-3 py-1.5 font-mono-retro text-[13px] text-[#1e1812] truncate">
+    <div className="flex flex-col h-full min-h-0 gap-3">
+      {/* Clean Filter & Path Bar */}
+      <div className="flex flex-wrap items-center gap-2.5 px-1">
+        <div className="win-sunken flex-1 min-w-[220px] px-3.5 py-2 font-mono-retro text-[13.5px] text-[#171310] truncate">
           C:\ARMAAN\PROJECTS\{selected.fileName}
         </div>
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-2">
           {categories.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setFilter(cat)}
-              className={`px-3 py-1.5 text-[13px] font-semibold ${
+              className={`px-3.5 py-2 text-[14px] font-semibold ${
                 filter === cat ? "win-btn-primary" : "win-btn"
               }`}
             >
@@ -36,10 +36,10 @@ export function ProjectsWindow() {
         </div>
       </div>
 
-      {/* Two-Pane Explorer Body */}
-      <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-[270px_1fr] gap-2.5">
-        {/* File List */}
-        <div className="win-sunken bg-[#fdfbf6] p-2.5 overflow-y-auto win-scroll space-y-2">
+      {/* Wide Two-Pane Explorer */}
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-3">
+        {/* Project List */}
+        <div className="win-sunken bg-[#fffefb] p-3.5 overflow-y-auto win-scroll space-y-2.5">
           {visible.map((proj) => {
             const active = proj.id === selected.id;
             return (
@@ -47,22 +47,20 @@ export function ProjectsWindow() {
                 key={proj.id}
                 type="button"
                 onClick={() => setSelectedId(proj.id)}
-                className={`w-full p-3 flex items-center gap-3 text-left transition-all ${
-                  active
-                    ? "win-btn-primary"
-                    : "win-btn text-[#1e1812] hover:border-[#113cb0]"
+                className={`w-full p-3.5 flex items-center gap-3.5 text-left transition-all ${
+                  active ? "win-btn-primary" : "win-btn text-[#171310]"
                 }`}
               >
                 <PixelIcon
                   type={proj.category === "AI & Tools" ? "ai-lab" : "folder"}
-                  size={30}
+                  size={34}
                   className="shrink-0"
                 />
                 <div className="min-w-0 flex-1">
-                  <div className="text-[14px] font-bold truncate">{proj.title}</div>
+                  <div className="text-[15.5px] font-bold truncate">{proj.title}</div>
                   <div
-                    className={`font-mono-retro text-[11.5px] truncate mt-0.5 ${
-                      active ? "text-[#d5e5ff]" : "text-[#5c5246]"
+                    className={`font-mono-retro text-[12px] truncate mt-0.5 ${
+                      active ? "text-[#d5e5ff]" : "text-[#52493f]"
                     }`}
                   >
                     {proj.fileName} · {proj.year}
@@ -73,43 +71,43 @@ export function ProjectsWindow() {
           })}
         </div>
 
-        {/* File Inspector Preview */}
-        <div className="win-sunken bg-[#fdfbf6] p-5 sm:p-6 overflow-y-auto win-scroll selectable-text flex flex-col justify-between gap-5">
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-start justify-between gap-2 border-b-2 border-[#e6dfd2] pb-3.5">
+        {/* Project Detail Canvas */}
+        <div className="win-sunken bg-[#fffefb] p-6 sm:p-8 overflow-y-auto win-scroll selectable-text flex flex-col justify-between gap-6">
+          <div className="space-y-5 max-w-2xl">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#e5ded2] pb-4">
               <div>
-                <div className="font-mono-retro text-[12.5px] text-[#5c5246]">
+                <div className="font-mono-retro text-[13px] text-[#52493f]">
                   {selected.fileName} · {selected.year}
                 </div>
-                <h2 className="font-pixel text-xl text-[#113cb0] mt-1">
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#171310] mt-1">
                   {selected.title}
                 </h2>
               </div>
-              <span className="font-pixel text-[11px] px-2.5 py-1 bg-[#1e1812] text-[#c5ff4a]">
+              <span className="font-pixel text-[11px] px-3 py-1 bg-[#171310] text-[#c5ff4a]">
                 {selected.status}
               </span>
             </div>
 
-            <p className="text-[15.5px] leading-[1.65] text-[#29221b]">{selected.summary}</p>
+            <p className="text-[17px] leading-[1.7] text-[#241e19]">{selected.summary}</p>
 
-            <div className="bg-[#f4eee2] border-l-4 border-[#b85c38] p-4">
-              <div className="font-mono-retro text-[11.5px] uppercase tracking-wider text-[#b85c38] font-bold mb-1">
+            <div className="bg-[#f5f0e7] border-l-4 border-[#b4532e] p-4 space-y-1">
+              <div className="text-[12.5px] uppercase tracking-wider text-[#b4532e] font-bold">
                 Why I built it
               </div>
-              <p className="text-[14.5px] text-[#3b332b] leading-relaxed">
+              <p className="text-[15.5px] text-[#2f2821] leading-relaxed">
                 {selected.whyBuilt}
               </p>
             </div>
 
             <div>
-              <div className="font-mono-retro text-[11.5px] uppercase tracking-wider text-[#5c5246] font-bold mb-2">
+              <div className="text-[12.5px] uppercase tracking-wider text-[#52493f] font-bold mb-2.5">
                 Stack &amp; Ingredients
               </div>
               <div className="flex flex-wrap gap-2">
                 {selected.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="font-mono-retro text-[13px] font-medium px-3 py-1 bg-[#eae3d6] border border-[#9e9383] text-[#1e1812]"
+                    className="font-mono-retro text-[13.5px] font-medium px-3.5 py-1 bg-[#ebe5da] text-[#171310]"
                   >
                     {tech}
                   </span>
@@ -118,8 +116,8 @@ export function ProjectsWindow() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-[#e6dfd2]">
-            <span className="font-mono-retro text-[12px] text-[#5c5246]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#e5ded2]">
+            <span className="font-mono-retro text-[12.5px] text-[#52493f]">
               Editable in src/data/projects.ts
             </span>
             {selected.repoUrl && (
@@ -127,7 +125,7 @@ export function ProjectsWindow() {
                 href={selected.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="win-btn-primary px-4 py-2 text-[14px] font-semibold"
+                className="win-btn-primary px-5 py-2.5 text-[15px] font-semibold"
               >
                 View Repository on GitHub ↗
               </a>

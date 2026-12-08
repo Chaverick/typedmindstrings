@@ -39,197 +39,207 @@ export function WorkWindow() {
   };
 
   return (
-    <div className="flex flex-col h-full min-h-0 gap-2.5">
-      {/* Header Banner */}
-      <div className="bg-[#182238] text-[#fdfbf6] px-4 py-3.5 flex flex-wrap items-center justify-between gap-3 border-2 border-[#29221b]">
-        <div>
-          <div className="font-pixel text-[14px] text-[#c5ff4a]">WORK.EXE — CAREER ARCHIVE</div>
-          <div className="font-mono-retro text-[13px] text-[#d1dffa] mt-1">
-            Product Management · Trust &amp; Safety · YouTube Communities
-          </div>
+    <div className="flex flex-col h-full min-h-0 gap-3">
+      {/* Clean Header + Tabs */}
+      <div className="flex flex-wrap items-center justify-between gap-3 px-1">
+        <div className="flex flex-wrap items-center gap-2">
+          {(
+            [
+              { id: "journey", label: "Journey Timeline" },
+              { id: "principles", label: "PM Principles" },
+              { id: "simulator", label: "Spam Shield Toy" },
+            ] as const
+          ).map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setTab(t.id)}
+              className={`px-4 py-2 text-[14.5px] font-semibold ${
+                tab === t.id ? "win-btn-primary" : "win-btn text-[#171310]"
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
         </div>
+
         <a
           href="https://www.linkedin.com/in/armaanshahanshah/"
           target="_blank"
           rel="noopener noreferrer"
-          className="win-btn px-3.5 py-1.5 text-[13px] font-semibold shrink-0"
+          className="win-btn px-4 py-2 text-[14px] font-semibold text-[#103bb5]"
         >
-          Open LinkedIn ↗
+          View LinkedIn Profile ↗
         </a>
       </div>
 
-      {/* Spacious Tabs */}
-      <div className="flex flex-wrap items-center gap-2 px-0.5">
-        {(
-          [
-            { id: "journey", label: "Journey Timeline" },
-            { id: "principles", label: "How I Think (PM)" },
-            { id: "simulator", label: "Spam Shield Mini-Toy" },
-          ] as const
-        ).map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => setTab(t.id)}
-            className={`px-4 py-2 text-[14px] font-semibold ${
-              tab === t.id ? "win-btn-primary" : "win-btn text-[#29221b]"
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-
-      <div className="flex-1 min-h-0 overflow-y-auto win-scroll win-sunken bg-[#fdfbf6] p-5 selectable-text">
-        {tab === "journey" && (
-          <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4">
-            {/* Chapter Selector */}
-            <div className="space-y-2">
-              {WORK_CHAPTERS.map((item) => {
-                const active = item.id === chapter.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setSelectedChapter(item.id)}
-                    className={`w-full text-left p-3.5 transition-all ${
-                      active
-                        ? "win-btn-primary"
-                        : "win-btn text-[#1e1812] hover:border-[#113cb0]"
-                    }`}
-                  >
-                    <div className="font-mono-retro text-[11px] opacity-80">{item.period}</div>
-                    <div className="text-[15px] font-bold leading-snug mt-0.5">{item.org}</div>
-                    <div className="text-[13px] opacity-90 mt-0.5">{item.role}</div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Chapter Detail */}
-            <div className="border-2 border-[#d5ccbd] bg-[#faf6ee] p-5 space-y-4">
-              <div className="flex flex-wrap items-start justify-between gap-2 border-b-2 border-[#e6dfd2] pb-3">
-                <div>
-                  <h2 className="font-pixel text-base text-[#113cb0]">{chapter.role}</h2>
-                  <p className="font-mono-retro text-[13px] text-[#5c5246] mt-1">
-                    {chapter.org} · {chapter.location}
-                  </p>
+      {/* Expansive Editorial Canvas */}
+      <div className="flex-1 min-h-0 overflow-y-auto win-scroll win-sunken bg-[#fffefb] p-6 sm:p-8 selectable-text">
+        <div className="max-w-5xl mx-auto">
+          {tab === "journey" && (
+            <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-6">
+              {/* Chapter List */}
+              <div className="space-y-3">
+                <div className="text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#52493f]">
+                  Career Chapters
                 </div>
-                <span className="font-mono-retro text-[12px] font-semibold px-2.5 py-1 bg-[#e6dfd2] border border-[#7d7365] text-[#1e1812]">
-                  {chapter.status}
+                {WORK_CHAPTERS.map((item) => {
+                  const active = item.id === chapter.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setSelectedChapter(item.id)}
+                      className={`w-full text-left p-4 transition-all ${
+                        active ? "win-btn-primary" : "win-btn text-[#171310]"
+                      }`}
+                    >
+                      <div className="font-mono-retro text-[12px] opacity-85">{item.period}</div>
+                      <div className="text-[17px] font-bold leading-snug mt-0.5">{item.org}</div>
+                      <div className="text-[14px] opacity-90 mt-1">{item.role}</div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Chapter Narrative */}
+              <div className="space-y-5 lg:border-l lg:border-[#e5ded2] lg:pl-7">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#e5ded2] pb-4">
+                  <div>
+                    <span className="font-mono-retro text-[12px] font-bold uppercase tracking-wider text-[#b4532e]">
+                      {chapter.period} · {chapter.location}
+                    </span>
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#171310] mt-1">
+                      {chapter.role}
+                    </h2>
+                    <p className="text-[16px] font-semibold text-[#103bb5] mt-0.5">
+                      {chapter.org}
+                    </p>
+                  </div>
+                  <span className="font-mono-retro text-[12px] font-bold px-3 py-1 bg-[#ebe5da] text-[#171310]">
+                    {chapter.status}
+                  </span>
+                </div>
+
+                <p className="text-[17px] leading-[1.7] text-[#241e19]">{chapter.summary}</p>
+
+                <div className="space-y-3">
+                  <div className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#52493f]">
+                    Key Focus Areas
+                  </div>
+                  <ul className="space-y-2.5">
+                    {chapter.focusAreas.map((area) => (
+                      <li
+                        key={area}
+                        className="text-[16px] text-[#241e19] flex items-start gap-3"
+                      >
+                        <span className="text-[#103bb5] font-bold">▸</span>
+                        <span>{area}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {chapter.reflectionPrompt && (
+                  <div className="bg-[#f5f0e7] border-l-4 border-[#103bb5] p-4 text-[15px] text-[#2f2821]">
+                    📝 {chapter.reflectionPrompt}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {tab === "principles" && (
+            <div className="space-y-5 max-w-3xl">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#171310]">
+                  How I Think About Product
+                </h2>
+                <p className="text-[16px] text-[#52493f] mt-1">
+                  Lessons shaped by Trust &amp; Safety, scale, and building hands-on.
+                </p>
+              </div>
+              {PM_PRINCIPLES.map((p) => (
+                <div
+                  key={p.code}
+                  className="border-2 border-[#d3cabd] bg-[#faf7f0] p-6 flex gap-5 items-start"
+                >
+                  <div className="font-pixel text-[14px] px-3 py-1.5 bg-[#103bb5] text-[#c5ff4a] shrink-0">
+                    {p.code}
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-[#171310] mb-1.5">{p.title}</h3>
+                    <p className="text-[16px] leading-[1.7] text-[#3a322a]">{p.detail}</p>
+                  </div>
+                </div>
+              ))}
+              <div className="pt-2">
+                <a
+                  href={PROFILE.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="win-btn-primary inline-block px-5 py-3 text-[15px] font-semibold"
+                >
+                  Want to talk Product or Trust &amp; Safety? Book Time ↗
+                </a>
+              </div>
+            </div>
+          )}
+
+          {tab === "simulator" && (
+            <div className="space-y-5 max-w-2xl">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-2xl font-bold text-[#171310]">
+                  Spam Shield Mini-Toy
+                </h2>
+                <span className="font-mono-retro text-[13.5px] font-bold text-[#52493f]">
+                  Case {sampleIdx + 1} / {SPAM_SAMPLES.length}
                 </span>
               </div>
+              <p className="text-[16px] text-[#453d34]">
+                A playful 1998-style comment triage inspired by fighting spam (and its friends) in
+                online communities:
+              </p>
 
-              <p className="text-[15.5px] leading-[1.65] text-[#29221b]">{chapter.summary}</p>
-
-              <div>
-                <div className="font-mono-retro text-[12px] font-bold uppercase tracking-wider text-[#5c5246] mb-2">
-                  Key Focus Areas
-                </div>
-                <ul className="space-y-2">
-                  {chapter.focusAreas.map((area) => (
-                    <li
-                      key={area}
-                      className="text-[14.5px] text-[#2f2821] flex items-start gap-2.5"
-                    >
-                      <span className="text-[#b85c38] font-bold mt-0.5">▸</span>
-                      <span>{area}</span>
-                    </li>
-                  ))}
-                </ul>
+              <div className="bg-[#f8f4ec] border-2 border-[#1e1914] p-5 font-mono-retro text-[16px] leading-relaxed text-[#171310]">
+                &ldquo;{sample.text}&rdquo;
               </div>
 
-              {chapter.reflectionPrompt && (
-                <div className="bg-[#f1eadc] border-l-4 border-[#113cb0] p-3.5 text-[13.5px] font-mono-retro text-[#433a30]">
-                  📝 {chapter.reflectionPrompt}
+              <div className="flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => handleVote(false)}
+                  className="win-btn px-5 py-2.5 text-[15px] font-bold text-[#166534]"
+                >
+                  ✓ Keep Comment
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleVote(true)}
+                  className="win-btn px-5 py-2.5 text-[15px] font-bold text-[#b91c1c]"
+                >
+                  ✕ Quarantine Spam
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSampleIdx((i) => (i + 1) % SPAM_SAMPLES.length);
+                    setGuessResult(null);
+                  }}
+                  className="win-btn px-5 py-2.5 text-[15px] font-semibold ml-auto"
+                >
+                  Next Sample →
+                </button>
+              </div>
+
+              {guessResult && (
+                <div className="p-4 bg-[#171310] text-[#c5ff4a] font-mono-retro text-[15px]">
+                  {guessResult}
                 </div>
               )}
             </div>
-          </div>
-        )}
-
-        {tab === "principles" && (
-          <div className="space-y-4">
-            {PM_PRINCIPLES.map((p) => (
-              <div
-                key={p.code}
-                className="border-2 border-[#d5ccbd] bg-[#faf6ee] p-5 flex gap-4 items-start"
-              >
-                <div className="font-pixel text-[14px] px-3 py-1.5 bg-[#113cb0] text-[#c5ff4a] shrink-0">
-                  {p.code}
-                </div>
-                <div>
-                  <h3 className="text-[17px] font-bold text-[#1e1812] mb-1.5">{p.title}</h3>
-                  <p className="text-[15px] leading-[1.65] text-[#433a30]">{p.detail}</p>
-                </div>
-              </div>
-            ))}
-            <div className="pt-2">
-              <a
-                href={PROFILE.bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="win-btn-primary inline-block px-5 py-2.5 text-[14px] font-semibold"
-              >
-                Want to chat Product or Trust &amp; Safety? Book Time ↗
-              </a>
-            </div>
-          </div>
-        )}
-
-        {tab === "simulator" && (
-          <div className="border-2 border-[#d5ccbd] bg-[#faf6ee] p-5 space-y-4 max-w-2xl">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-pixel text-[13px] text-[#113cb0]">
-                COMMUNITY_MOD_98.EXE (JUST FOR FUN)
-              </span>
-              <span className="font-mono-retro text-[13px] font-semibold text-[#5c5246]">
-                Case {sampleIdx + 1} / {SPAM_SAMPLES.length}
-              </span>
-            </div>
-            <p className="text-[14.5px] text-[#4c4339]">
-              A playful 1998-style mini-triage inspired by fighting spam (and its friends) in
-              online communities:
-            </p>
-
-            <div className="bg-[#fffefb] border-2 border-[#7d7365] p-4 font-mono-retro text-[14.5px] text-[#1e1812]">
-              &ldquo;{sample.text}&rdquo;
-            </div>
-
-            <div className="flex flex-wrap gap-2.5">
-              <button
-                type="button"
-                onClick={() => handleVote(false)}
-                className="win-btn px-4 py-2 text-[14px] font-semibold text-[#186830]"
-              >
-                ✓ Keep Comment
-              </button>
-              <button
-                type="button"
-                onClick={() => handleVote(true)}
-                className="win-btn px-4 py-2 text-[14px] font-semibold text-[#b52c22]"
-              >
-                ✕ Quarantine Spam
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setSampleIdx((i) => (i + 1) % SPAM_SAMPLES.length);
-                  setGuessResult(null);
-                }}
-                className="win-btn px-4 py-2 text-[14px] font-semibold ml-auto"
-              >
-                Next Sample →
-              </button>
-            </div>
-
-            {guessResult && (
-              <div className="p-4 bg-[#182238] text-[#c5ff4a] font-mono-retro text-[14px]">
-                {guessResult}
-              </div>
-            )}
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );

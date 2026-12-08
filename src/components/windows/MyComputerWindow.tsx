@@ -20,25 +20,25 @@ const FEATURED_DESTINATIONS: Array<{
   {
     id: "work",
     title: "WORK.EXE",
-    desc: "YouTube Trust & Safety, Google PM journey & principles",
+    desc: "YouTube Trust & Safety, Google PM journey, and how I think about product.",
     icon: "work",
   },
   {
     id: "projects",
     title: "Projects",
-    desc: "Still Rhythm, Sub-vocalization & public GitHub builds",
+    desc: "Still Rhythm, Sub-vocalization, and other public GitHub builds.",
     icon: "folder",
   },
   {
     id: "ai-lab",
     title: "AI Lab",
-    desc: "On-device AI prototypes, vibe coding & Q&A oracle",
+    desc: "On-device AI prototypes, vibe coding experiments, and Q&A oracle.",
     icon: "ai-lab",
   },
   {
     id: "workshop",
     title: "The Workshop",
-    desc: "Pottery wheel-throwing, crafts & fitness comeback",
+    desc: "Pottery wheel-throwing, making with hands, and fitness comeback.",
     icon: "workshop",
   },
 ];
@@ -54,7 +54,7 @@ const ALL_DRIVES: Array<{
   { id: "projects", drive: "D:\\", label: "Projects", desc: "5 shipped & prototype builds", icon: "folder" },
   { id: "ai-lab", drive: "E:\\", label: "AI Lab", desc: "Experiments & Oracle toy", icon: "ai-lab" },
   { id: "workshop", drive: "F:\\", label: "The Workshop", desc: "Making things with hands", icon: "workshop" },
-  { id: "ie-browser", drive: "W:\\", label: "Social Portals", desc: "LinkedIn, X, Threads, IG", icon: "ie" },
+  { id: "ie-browser", drive: "W:\\", label: "Social Portals", desc: "LinkedIn, X, Threads, Instagram", icon: "ie" },
   { id: "notepad", drive: "N:\\", label: "Notepad", desc: "Essays & live scratchpad", icon: "notepad" },
   { id: "terminal", drive: "Z:\\", label: "MS-DOS Prompt", desc: "Interactive CLI & Easter eggs", icon: "terminal" },
   { id: "recycle-bin", drive: "R:\\", label: "Recycle Bin", desc: "Abandoned ideas & lessons", icon: "recycle" },
@@ -65,9 +65,9 @@ export function MyComputerWindow({ onOpenApp, onTriggerError }: MyComputerWindow
   const [tab, setTab] = useState<"about" | "drives" | "specs">("about");
 
   return (
-    <div className="flex flex-col h-full min-h-0 gap-2">
-      {/* Clear, Spacious Interactive Tab Bar */}
-      <div className="flex items-center gap-2 px-1 pt-0.5 flex-wrap">
+    <div className="flex flex-col h-full min-h-0 gap-2.5">
+      {/* Clean Top Action Bar */}
+      <div className="flex items-center gap-2 px-1 flex-wrap">
         {(
           [
             { id: "about", label: "Overview" },
@@ -81,10 +81,10 @@ export function MyComputerWindow({ onOpenApp, onTriggerError }: MyComputerWindow
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={`px-4 py-2 text-[14px] font-semibold transition-all ${
+              className={`px-4 py-2 text-[14.5px] font-semibold transition-all ${
                 active
                   ? "win-btn-primary"
-                  : "win-btn text-[#29221b] hover:text-[#113cb0]"
+                  : "win-btn text-[#171310] hover:text-[#103bb5]"
               }`}
             >
               {t.label}
@@ -92,18 +92,28 @@ export function MyComputerWindow({ onOpenApp, onTriggerError }: MyComputerWindow
           );
         })}
 
-        <a
-          href={PROFILE.bookingUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="win-btn px-4 py-2 text-[14px] font-semibold text-[#113cb0] ml-auto"
-        >
-          📅 Book Time ↗
-        </a>
+        <div className="ml-auto flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => onOpenApp("display")}
+            className="win-btn px-3.5 py-2 text-[14px] font-semibold hidden sm:inline-flex items-center gap-1.5"
+          >
+            <span>🎨</span>
+            <span>Wallpaper</span>
+          </button>
+          <a
+            href={PROFILE.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="win-btn-primary px-4 py-2 text-[14.5px] font-semibold"
+          >
+            📅 Book Time ↗
+          </a>
+        </div>
       </div>
 
-      {/* Main Window Body */}
-      <div className="flex-1 min-h-0 overflow-y-auto win-scroll win-sunken bg-[#fdfbf6] p-4 sm:p-5 selectable-text">
+      {/* Expansive Editorial Canvas */}
+      <div className="flex-1 min-h-0 overflow-y-auto win-scroll win-sunken bg-[#fffefb] p-6 sm:p-8 selectable-text">
         <AnimatePresence mode="wait">
           {tab === "about" && (
             <motion.div
@@ -112,98 +122,181 @@ export function MyComputerWindow({ onOpenApp, onTriggerError }: MyComputerWindow
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.14 }}
-              className="space-y-4"
+              className="grid grid-cols-1 xl:grid-cols-[1fr_340px] gap-8 items-start max-w-[1260px] mx-auto"
             >
-              {/* Hero Header */}
-              <div className="space-y-2 pb-4 border-b-2 border-[#e6dfd2]">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="inline-flex items-center gap-2 px-2.5 py-1 bg-[#113cb0] text-[#c5ff4a] font-pixel text-[11px]">
-                    <span className="w-2 h-2 rounded-full bg-[#c5ff4a] animate-pulse" />
-                    SAN FRANCISCO, CA
-                  </span>
-                  <span className="font-mono-retro text-[13px] font-semibold text-[#b85c38]">
-                    {PROFILE.role}
-                  </span>
+              {/* Left Editorial Story + Big Destination Grid */}
+              <div className="space-y-7 min-w-0">
+                {/* Hero Greeting */}
+                <div className="space-y-3.5 pb-6 border-b border-[#e5ded2]">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="inline-flex items-center gap-2 px-3 py-1 bg-[#103bb5] text-[#c5ff4a] font-pixel text-[11px]">
+                      <span className="w-2 h-2 rounded-full bg-[#c5ff4a] animate-pulse" />
+                      SAN FRANCISCO, CA
+                    </span>
+                    <span className="text-[15px] font-bold text-[#b4532e]">
+                      {PROFILE.role}
+                    </span>
+                  </div>
+
+                  <h1 className="text-3xl sm:text-[38px] font-bold tracking-[-0.025em] text-[#171310] leading-[1.15]">
+                    Hey, I&apos;m {PROFILE.name}.
+                  </h1>
+
+                  <p className="text-[16.5px] sm:text-[17px] text-[#241e19] leading-[1.7] max-w-2xl">
+                    {PROFILE.introParagraphs[0]}
+                  </p>
+                  <p className="text-[16px] text-[#453d34] leading-[1.7] max-w-2xl">
+                    {PROFILE.introParagraphs[1]}
+                  </p>
                 </div>
 
-                <h1 className="font-pixel text-2xl sm:text-[26px] text-[#1e1812] leading-tight pt-0.5">
-                  Hey, I&apos;m {PROFILE.name}.
-                </h1>
+                {/* Big, Clear Interactive App Cards */}
+                <div className="space-y-3.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="text-[14px] font-bold uppercase tracking-[0.08em] text-[#52493f]">
+                      Explore My Computer
+                    </h2>
+                    <button
+                      type="button"
+                      onClick={() => setTab("drives")}
+                      className="text-[14.5px] font-bold text-[#103bb5] hover:underline"
+                    >
+                      View all 9 folders →
+                    </button>
+                  </div>
 
-                <p className="text-[15px] sm:text-[15.5px] text-[#2f2821] leading-[1.6] max-w-2xl">
-                  {PROFILE.introParagraphs[0]}
-                </p>
-                <p className="text-[14.5px] text-[#4c4339] leading-[1.6] max-w-2xl">
-                  {PROFILE.introParagraphs[1]}
-                </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {FEATURED_DESTINATIONS.map((dest) => (
+                      <button
+                        key={dest.id}
+                        type="button"
+                        onClick={() => onOpenApp(dest.id)}
+                        className="win-btn group p-5 text-left flex items-start gap-4"
+                      >
+                        <div className="shrink-0 mt-0.5 transition-transform duration-150 group-hover:scale-110">
+                          <PixelIcon type={dest.icon} size={44} />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[17px] font-bold text-[#171310] group-hover:text-[#103bb5]">
+                              {dest.title}
+                            </span>
+                            <span className="text-[18px] font-bold text-[#103bb5] transition-transform duration-150 group-hover:translate-x-1">
+                              →
+                            </span>
+                          </div>
+                          <p className="text-[14.5px] text-[#4e453b] leading-relaxed mt-1.5">
+                            {dest.desc}
+                          </p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Direct Social Links Bar */}
+                <div className="pt-5 border-t border-[#e5ded2] space-y-3">
+                  <div className="text-[13.5px] font-bold uppercase tracking-[0.08em] text-[#52493f]">
+                    Connect &amp; Profiles (Opens in IE 98)
+                  </div>
+                  <div className="flex flex-wrap gap-2.5">
+                    {SOCIAL_PROFILES.filter((s) => s.id !== "calendar").map((s) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => onOpenApp("ie-browser", s.id)}
+                        className="win-btn px-4 py-2.5 text-[14.5px] font-semibold flex items-center gap-2"
+                      >
+                        <span>{s.shortLabel}</span>
+                        <span className="text-[#103bb5]">→</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
 
-              {/* Interactive Destination Cards — Unmistakably Clickable */}
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <h2 className="font-pixel text-[12px] tracking-wider uppercase text-[#5c5246]">
-                    Start Exploring — Click Any Card
-                  </h2>
+              {/* Right Integrated Visual Desk Column */}
+              <div className="space-y-5">
+                {/* Large Archival Desk Photo */}
+                <div className="bg-[#f8f4ec] border-2 border-[#1e1914] shadow-[5px_6px_0_rgba(23,19,16,0.14)] p-3">
                   <button
                     type="button"
-                    onClick={() => setTab("drives")}
-                    className="text-[13px] font-semibold text-[#113cb0] hover:underline"
+                    onClick={() => onOpenApp("photo-viewer")}
+                    className="block w-full text-left group"
                   >
-                    See all 9 apps →
+                    <div className="overflow-hidden border border-[#857b6e]">
+                      <img
+                        src="/images/retro-desk.jpg"
+                        alt="Armaan's San Francisco desk archive"
+                        className="w-full h-[215px] object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="mt-3 flex items-center justify-between gap-2">
+                      <div>
+                        <div className="text-[14.5px] font-bold text-[#171310]">
+                          San Francisco Desk Archive
+                        </div>
+                        <div className="font-mono-retro text-[12px] text-[#5c5246]">
+                          SF_DESK_98.JPG
+                        </div>
+                      </div>
+                      <span className="win-btn px-3 py-1 text-[13px] font-semibold text-[#103bb5] shrink-0">
+                        Zoom ↗
+                      </span>
+                    </div>
                   </button>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {FEATURED_DESTINATIONS.map((dest) => (
+                {/* Warm Ship Note */}
+                <div className="bg-[#fbf0b3] border-2 border-[#857b6e] shadow-[4px_5px_0_rgba(23,19,16,0.12)] p-4 space-y-2.5">
+                  <div className="font-mono-retro text-[12px] font-bold text-[#5c4e1f]">
+                    📌 NOTE_TO_VISITOR.TXT
+                  </div>
+                  <p className="text-[15px] leading-relaxed text-[#2c2512]">
+                    &ldquo;{PROFILE.introParagraphs[2]}&rdquo;
+                  </p>
+                  <div className="pt-1 flex items-center justify-between">
+                    <span className="text-[13.5px] font-bold text-[#b4532e]">
+                      — Ship, Ship, Ship!
+                    </span>
                     <button
-                      key={dest.id}
                       type="button"
-                      onClick={() => onOpenApp(dest.id)}
-                      className="win-btn group p-4 text-left flex items-start gap-3.5 hover:border-[#113cb0]"
+                      onClick={() => onOpenApp("notepad")}
+                      className="text-[13.5px] font-bold text-[#103bb5] hover:underline"
                     >
-                      <div className="shrink-0 mt-0.5 transition-transform duration-150 group-hover:scale-110">
-                        <PixelIcon type={dest.icon} size={38} />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-pixel text-[13px] text-[#1e1812] group-hover:text-[#113cb0]">
-                            {dest.title}
-                          </span>
-                          <span className="text-[15px] font-bold text-[#113cb0] transition-transform duration-150 group-hover:translate-x-1">
-                            →
-                          </span>
-                        </div>
-                        <p className="text-[13.5px] text-[#584f44] leading-snug mt-1">
-                          {dest.desc}
-                        </p>
-                      </div>
+                      Open Notepad →
                     </button>
-                  ))}
+                  </div>
                 </div>
-              </div>
 
-              {/* Direct Social Bar — Opens Inside IE 98 */}
-              <div className="pt-4 border-t-2 border-[#e6dfd2] space-y-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-pixel text-[11px] uppercase tracking-wider text-[#5c5246]">
-                    Social Profiles (Opens in IE 98)
-                  </span>
-                  <span className="font-mono-retro text-[12px] text-[#6d6255]">
-                    &ldquo;Ship, Ship, Ship!&rdquo;
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {SOCIAL_PROFILES.filter((s) => s.id !== "calendar").map((s) => (
-                    <button
-                      key={s.id}
-                      type="button"
-                      onClick={() => onOpenApp("ie-browser", s.id)}
-                      className="win-btn px-3.5 py-2 text-[13.5px] font-semibold flex items-center gap-2 hover:text-[#113cb0]"
+                {/* Now Playing Deck */}
+                <div className="bg-[#1b1815] border-2 border-[#1e1914] p-4 text-[#ffffff] space-y-2">
+                  <div className="flex items-center justify-between font-mono-retro text-[11.5px] text-[#a89f91]">
+                    <span className="text-[#1fc7ff] font-semibold">NOW PLAYING</span>
+                    <span>YOUTUBE MUSIC</span>
+                  </div>
+                  <div className="text-[16px] font-bold truncate">
+                    ♫ {PROFILE.playlistTitle}
+                  </div>
+                  <div className="flex items-center justify-between pt-1">
+                    <div className="flex items-end gap-[3px] h-4" aria-hidden="true">
+                      {[55, 85, 40, 100, 70, 45, 90, 60].map((h, idx) => (
+                        <span
+                          key={idx}
+                          style={{ height: `${h}%` }}
+                          className="w-1.5 bg-[#c5ff4a] block"
+                        />
+                      ))}
+                    </div>
+                    <a
+                      href={PROFILE.playlistUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[13.5px] font-bold text-[#c5ff4a] hover:underline"
                     >
-                      <span>{s.shortLabel}</span>
-                      <span className="text-[11px] opacity-65">→</span>
-                    </button>
-                  ))}
+                      Listen on YT Music ↗
+                    </a>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -216,31 +309,33 @@ export function MyComputerWindow({ onOpenApp, onTriggerError }: MyComputerWindow
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.14 }}
-              className="space-y-4"
+              className="space-y-5 max-w-5xl mx-auto"
             >
-              <p className="text-[15px] text-[#4c4339]">
-                Every folder and application mounted on Armaan&apos;s machine. Click any drive to
-                open it immediately:
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div>
+                <h2 className="text-2xl font-bold text-[#171310]">All Mounted Folders &amp; Apps</h2>
+                <p className="text-[15.5px] text-[#52493f] mt-1">
+                  Click any folder or application on Armaan&apos;s computer to open it immediately.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {ALL_DRIVES.map((drive) => (
                   <button
                     key={drive.id}
                     type="button"
                     onClick={() => onOpenApp(drive.id)}
-                    className="win-btn group p-4 text-left flex flex-col gap-2.5 hover:border-[#113cb0]"
+                    className="win-btn group p-5 text-left flex flex-col gap-3"
                   >
                     <div className="flex items-center justify-between w-full">
-                      <PixelIcon type={drive.icon} size={36} />
-                      <span className="font-mono-retro text-[12px] font-bold px-2 py-0.5 bg-[#e6dfd2] text-[#5c5246]">
+                      <PixelIcon type={drive.icon} size={42} />
+                      <span className="font-mono-retro text-[12.5px] font-bold px-2.5 py-0.5 bg-[#ebe5da] text-[#52493f]">
                         {drive.drive}
                       </span>
                     </div>
                     <div>
-                      <div className="text-[15px] font-bold text-[#1e1812] group-hover:text-[#113cb0]">
+                      <div className="text-[17px] font-bold text-[#171310] group-hover:text-[#103bb5]">
                         {drive.label}
                       </div>
-                      <div className="text-[13px] text-[#5c5246] mt-0.5 leading-snug">
+                      <div className="text-[14.5px] text-[#52493f] mt-1 leading-snug">
                         {drive.desc}
                       </div>
                     </div>
@@ -257,28 +352,28 @@ export function MyComputerWindow({ onOpenApp, onTriggerError }: MyComputerWindow
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.14 }}
-              className="space-y-5"
+              className="space-y-6 max-w-3xl mx-auto"
             >
-              <div className="flex items-center gap-4 pb-4 border-b-2 border-[#e6dfd2]">
-                <PixelIcon type="computer" size={48} />
+              <div className="flex items-center gap-4 pb-5 border-b border-[#e5ded2]">
+                <PixelIcon type="computer" size={56} />
                 <div>
-                  <h2 className="font-pixel text-base text-[#113cb0]">{PROFILE.osName}</h2>
-                  <p className="font-mono-retro text-[13px] text-[#5c5246] mt-0.5">
+                  <h2 className="text-2xl font-bold text-[#103bb5]">{PROFILE.osName}</h2>
+                  <p className="font-mono-retro text-[14px] text-[#52493f] mt-0.5">
                     {PROFILE.osBuild}
                   </p>
                 </div>
               </div>
 
-              <div className="border-2 border-[#c9bfb0] divide-y divide-[#e6dfd2] bg-[#faf6ee]">
+              <div className="border-2 border-[#d3cabd] divide-y divide-[#e5ded2] bg-[#faf7f0]">
                 {PROFILE.systemSpecs.map((spec) => (
                   <div
                     key={spec.label}
-                    className="px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-5 text-[14.5px]"
+                    className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 text-[16px]"
                   >
-                    <span className="font-mono-retro font-semibold text-[#5c5246] sm:w-44 shrink-0">
+                    <span className="font-semibold text-[#52493f] sm:w-48 shrink-0">
                       {spec.label}
                     </span>
-                    <span className="text-[#1e1812] font-medium">{spec.value}</span>
+                    <span className="text-[#171310] font-medium">{spec.value}</span>
                   </div>
                 ))}
               </div>
@@ -288,14 +383,14 @@ export function MyComputerWindow({ onOpenApp, onTriggerError }: MyComputerWindow
                   href={PROFILE.playlistUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[14px] font-semibold text-[#113cb0] underline"
+                  className="text-[15.5px] font-bold text-[#103bb5] underline"
                 >
                   ♫ Playlist: {PROFILE.playlistTitle} ↗
                 </a>
                 <button
                   type="button"
                   onClick={onTriggerError}
-                  className="win-btn px-4 py-2 text-[13.5px] font-semibold"
+                  className="win-btn px-4 py-2.5 text-[14.5px] font-semibold"
                 >
                   Run System Diagnostics...
                 </button>

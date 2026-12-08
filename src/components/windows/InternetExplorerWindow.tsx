@@ -30,7 +30,7 @@ export function InternetExplorerWindow({
     setLoading(true);
     setHistory((prev) => [...prev.slice(0, historyIdx + 1), tabId]);
     setHistoryIdx((prev) => prev + 1);
-    setTimeout(() => setLoading(false), 220);
+    setTimeout(() => setLoading(false), 180);
   };
 
   const goBack = () => {
@@ -43,7 +43,7 @@ export function InternetExplorerWindow({
 
   const triggerReload = () => {
     setLoading(true);
-    setTimeout(() => setLoading(false), 240);
+    setTimeout(() => setLoading(false), 200);
   };
 
   const iconForSocial = (
@@ -58,14 +58,14 @@ export function InternetExplorerWindow({
   };
 
   return (
-    <div className="flex flex-col h-full min-h-0 gap-2">
-      {/* Spacious IE Toolbar */}
-      <div className="flex flex-wrap items-center gap-2 px-1 py-0.5">
+    <div className="flex flex-col h-full min-h-0 gap-2.5">
+      {/* Toolbar & Address Bar */}
+      <div className="flex flex-wrap items-center gap-2 px-1">
         <button
           type="button"
           onClick={goBack}
           disabled={historyIdx === 0}
-          className="win-btn px-3 py-1.5 text-[13px] font-semibold disabled:opacity-40"
+          className="win-btn px-3.5 py-2 text-[14px] font-semibold disabled:opacity-40"
         >
           ← Back
         </button>
@@ -73,36 +73,35 @@ export function InternetExplorerWindow({
           type="button"
           onClick={goForward}
           disabled={historyIdx >= history.length - 1}
-          className="win-btn px-3 py-1.5 text-[13px] font-semibold disabled:opacity-40"
+          className="win-btn px-3 py-2 text-[14px] font-semibold disabled:opacity-40"
         >
           →
         </button>
         <button
           type="button"
           onClick={triggerReload}
-          className="win-btn px-3 py-1.5 text-[13px] font-semibold"
+          className="win-btn px-3.5 py-2 text-[14px] font-semibold"
         >
           ↻ Reload
         </button>
 
-        {/* Address Bar */}
-        <div className="flex items-center gap-2 flex-1 min-w-[210px]">
-          <div className="win-sunken flex-1 px-3 py-1.5 font-mono-retro text-[13px] text-[#1e1812] truncate bg-[#fdfbf6]">
+        <div className="flex items-center gap-2 flex-1 min-w-[240px]">
+          <div className="win-sunken flex-1 px-3.5 py-2 font-mono-retro text-[13.5px] text-[#171310] truncate bg-[#fffefb]">
             {current.url}
           </div>
           <a
             href={current.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="win-btn-primary px-4 py-1.5 text-[13px] font-semibold shrink-0"
+            className="win-btn-primary px-4 py-2 text-[14px] font-semibold shrink-0"
           >
             Open Live ↗
           </a>
         </div>
       </div>
 
-      {/* Prominent Profile Tabs */}
-      <div className="flex items-center gap-1.5 px-1 overflow-x-auto pb-0.5">
+      {/* Profile Tabs */}
+      <div className="flex items-center gap-2 px-1 overflow-x-auto pb-0.5">
         {SOCIAL_PROFILES.map((s) => {
           const active = s.id === current.id;
           return (
@@ -110,11 +109,11 @@ export function InternetExplorerWindow({
               key={s.id}
               type="button"
               onClick={() => navigate(s.id)}
-              className={`px-3.5 py-1.5 text-[13.5px] font-semibold flex items-center gap-2 shrink-0 ${
-                active ? "win-btn-primary" : "win-btn text-[#1e1812]"
+              className={`px-4 py-2 text-[14.5px] font-semibold flex items-center gap-2 shrink-0 ${
+                active ? "win-btn-primary" : "win-btn text-[#171310]"
               }`}
             >
-              <PixelIcon type={iconForSocial(s.id)} size={18} />
+              <PixelIcon type={iconForSocial(s.id)} size={20} />
               <span>{s.shortLabel}</span>
             </button>
           );
@@ -122,26 +121,26 @@ export function InternetExplorerWindow({
       </div>
 
       {/* Browser Viewport */}
-      <div className="win-sunken flex-1 min-h-0 overflow-y-auto win-scroll bg-[#fdfbf6] p-5 sm:p-6 selectable-text">
+      <div className="win-sunken flex-1 min-h-0 overflow-y-auto win-scroll bg-[#fffefb] p-6 sm:p-8 selectable-text">
         {loading ? (
-          <div className="h-full flex flex-col items-center justify-center gap-3 text-center font-mono-retro text-[14px] text-[#5c5246]">
+          <div className="h-full flex flex-col items-center justify-center gap-3 text-center font-mono-retro text-[15px] text-[#52493f]">
             <div className="animate-spin text-2xl">🌐</div>
             <div>Connecting to {current.name}...</div>
           </div>
         ) : (
-          <div className="max-w-2xl mx-auto space-y-5">
+          <div className="max-w-4xl mx-auto space-y-6">
             {/* Platform Header */}
             <div
-              className="p-5 text-[#fffefb] border-2 border-[#1e1812] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              className="p-6 text-[#ffffff] border-2 border-[#1e1914] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               style={{ backgroundColor: current.accent }}
             >
-              <div className="flex items-center gap-3.5">
-                <div className="bg-[#fffefb] p-2 border-2 border-[#1e1812]">
-                  <PixelIcon type={iconForSocial(current.id)} size={38} />
+              <div className="flex items-center gap-4">
+                <div className="bg-[#ffffff] p-2 border-2 border-[#1e1914]">
+                  <PixelIcon type={iconForSocial(current.id)} size={44} />
                 </div>
                 <div>
-                  <div className="font-pixel text-base leading-tight">{current.name}</div>
-                  <div className="font-mono-retro text-[13.5px] opacity-95 mt-1">
+                  <div className="text-2xl font-bold leading-tight">{current.name}</div>
+                  <div className="font-mono-retro text-[14.5px] opacity-95 mt-0.5">
                     Armaan Shahanshah · {current.handle}
                   </div>
                 </div>
@@ -150,47 +149,45 @@ export function InternetExplorerWindow({
                 href={current.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="win-btn px-4 py-2 text-[13.5px] font-pixel text-[#1e1812] text-center shrink-0"
+                className="win-btn px-5 py-2.5 text-[15px] font-bold text-[#171310] text-center shrink-0"
               >
-                Open Live ↗
+                Open Live Profile ↗
               </a>
             </div>
 
             {/* Profile Card */}
-            <div className="border-2 border-[#c9bfb0] bg-[#fffefb] p-5 space-y-4">
+            <div className="border-2 border-[#d3cabd] bg-[#faf7f0] p-6 space-y-5">
               <div>
-                <h2 className="text-[19px] font-bold text-[#1e1812]">{current.tagline}</h2>
-                <p className="text-[15px] text-[#433a30] mt-1.5 leading-[1.65]">
-                  {current.vibe}
-                </p>
+                <h2 className="text-2xl font-bold text-[#171310]">{current.tagline}</h2>
+                <p className="text-[16.5px] text-[#3a322a] mt-2 leading-[1.7]">{current.vibe}</p>
               </div>
 
-              <div className="border-t-2 border-[#e6dfd2] pt-4">
-                <div className="font-mono-retro text-[12px] font-bold uppercase tracking-wider text-[#5c5246] mb-2.5">
-                  Highlights
+              <div className="border-t border-[#e5ded2] pt-5">
+                <div className="text-[13px] font-bold uppercase tracking-wider text-[#52493f] mb-3">
+                  What you&apos;ll find here
                 </div>
-                <ul className="space-y-2">
+                <ul className="space-y-2.5">
                   {current.highlights.map((h) => (
                     <li
                       key={h}
-                      className="text-[14.5px] text-[#29221b] flex items-start gap-2.5"
+                      className="text-[16px] text-[#241e19] flex items-start gap-3"
                     >
-                      <span className="text-[#113cb0] font-bold">▸</span>
+                      <span className="text-[#103bb5] font-bold">▸</span>
                       <span>{h}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="pt-3 border-t-2 border-[#e6dfd2] flex flex-wrap items-center justify-between gap-3">
-                <span className="font-mono-retro text-[12px] text-[#5c5246]">
-                  🛡️ Note: {current.name} blocks raw iframes — click to open full live profile.
+              <div className="pt-4 border-t border-[#e5ded2] flex flex-wrap items-center justify-between gap-3">
+                <span className="text-[13.5px] text-[#52493f]">
+                  🛡️ {current.name} blocks raw iframe embedding — click to launch the live page.
                 </span>
                 <a
                   href={current.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="win-btn-primary px-4 py-2 text-[13.5px] font-semibold"
+                  className="win-btn-primary px-5 py-2.5 text-[15px] font-semibold"
                 >
                   Launch {current.name} ↗
                 </a>

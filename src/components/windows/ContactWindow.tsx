@@ -18,92 +18,95 @@ export function ContactWindow() {
   };
 
   return (
-    <div className="flex flex-col h-full min-h-0 overflow-y-auto win-scroll p-2 space-y-4 selectable-text">
-      {/* Primary CTA: Book Time */}
-      <div className="bg-[#113cb0] text-[#fffefb] p-5 border-2 border-[#1e1812] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="font-pixel text-[12px] text-[#c5ff4a]">FASTEST WAY TO REACH ME</div>
-          <h2 className="text-xl font-bold mt-1">Grab time on my calendar</h2>
-          <p className="text-[14.5px] text-[#d6e4ff] mt-1">
-            Happy to chat Product Management, YouTube Trust &amp; Safety, AI tinkering, or SF coffee.
-          </p>
+    <div className="flex flex-col h-full min-h-0 overflow-y-auto win-scroll win-sunken bg-[#fffefb] p-6 sm:p-8 selectable-text">
+      <div className="max-w-4xl mx-auto w-full space-y-6">
+        {/* Primary CTA */}
+        <div className="bg-[#103bb5] text-[#ffffff] p-6 border-2 border-[#1e1914] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div className="font-pixel text-[11px] text-[#c5ff4a]">FASTEST WAY TO REACH ME</div>
+            <h2 className="text-2xl font-bold mt-1.5">Grab time on my calendar</h2>
+            <p className="text-[15.5px] text-[#dbe7ff] mt-1">
+              Happy to chat Product Management, YouTube Trust &amp; Safety, AI tinkering, or SF
+              coffee.
+            </p>
+          </div>
+          <a
+            href={PROFILE.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="win-btn px-5 py-3 text-[15px] font-bold text-[#171310] text-center shrink-0"
+          >
+            📅 Book Time ↗
+          </a>
         </div>
-        <a
-          href={PROFILE.bookingUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="win-btn px-5 py-2.5 text-[14px] font-pixel text-[#1e1812] text-center shrink-0"
-        >
-          📅 Book Time ↗
-        </a>
-      </div>
 
-      {/* Direct Channels */}
-      <div className="win-sunken bg-[#fdfbf6] p-4 sm:p-5 space-y-3">
-        <div className="font-mono-retro text-[12px] font-bold uppercase tracking-wider text-[#5c5246]">
-          Find me around the internet
+        {/* Direct Channels */}
+        <div className="space-y-3">
+          <div className="text-[13px] font-bold uppercase tracking-wider text-[#52493f]">
+            Find me around the internet
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {SOCIAL_PROFILES.filter((s) => s.id !== "calendar").map((s) => (
+              <a
+                key={s.id}
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="win-btn p-4 flex items-center justify-between gap-2 text-[15px]"
+              >
+                <span className="font-bold text-[#171310]">{s.name}</span>
+                <span className="font-mono-retro text-[13.5px] font-semibold text-[#103bb5] truncate">
+                  {s.handle} ↗
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          {SOCIAL_PROFILES.filter((s) => s.id !== "calendar").map((s) => (
+
+        {/* Quick-Draft Composer */}
+        <div className="border-2 border-[#d3cabd] bg-[#faf7f0] p-6 space-y-4">
+          <div className="text-[14px] font-bold text-[#171310]">
+            Quick DM Draft Helper (copy &amp; send on LinkedIn or X)
+          </div>
+          <input
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Your name (optional)"
+            className="win-sunken w-full px-4 py-3 text-[15.5px] bg-[#ffffff] outline-none"
+          />
+          <textarea
+            rows={3}
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+            placeholder="Hey Armaan — loved poking around your desktop..."
+            className="win-sunken w-full px-4 py-3 text-[15.5px] bg-[#ffffff] outline-none resize-none"
+          />
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={handleCopyDraft}
+              className="win-btn-primary px-5 py-2.5 text-[14.5px] font-semibold"
+            >
+              {copied ? "✓ Copied to Clipboard!" : "📋 Copy Message"}
+            </button>
             <a
-              key={s.id}
-              href={s.url}
+              href="https://www.linkedin.com/in/armaanshahanshah/"
               target="_blank"
               rel="noopener noreferrer"
-              className="win-btn p-3 flex items-center justify-between gap-2 text-[14px]"
+              className="win-btn px-4 py-2.5 text-[14.5px] font-semibold"
             >
-              <span className="font-bold text-[#1e1812]">{s.name}</span>
-              <span className="font-mono-retro text-[13px] font-semibold text-[#113cb0] truncate">
-                {s.handle} ↗
-              </span>
+              Open LinkedIn DM ↗
             </a>
-          ))}
-        </div>
-      </div>
-
-      {/* Quick-Draft Composer */}
-      <div className="win-sunken bg-[#fdfbf6] p-4 sm:p-5 space-y-3">
-        <div className="font-mono-retro text-[12px] font-bold uppercase tracking-wider text-[#5c5246]">
-          Quick DM Draft Helper (copy &amp; paste on LinkedIn or X)
-        </div>
-        <input
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Your name (optional)"
-          className="win-sunken w-full px-3.5 py-2.5 text-[14.5px] bg-[#fffefb] outline-none"
-        />
-        <textarea
-          rows={3}
-          value={note}
-          onChange={(e) => setNote(e.target.value)}
-          placeholder="Hey Armaan — loved poking around your Win98 desktop..."
-          className="win-sunken w-full px-3.5 py-2.5 text-[14.5px] bg-[#fffefb] outline-none resize-none"
-        />
-        <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={handleCopyDraft}
-            className="win-btn-primary px-4 py-2 text-[13.5px] font-semibold"
-          >
-            {copied ? "✓ Copied to Clipboard!" : "📋 Copy Message"}
-          </button>
-          <a
-            href="https://www.linkedin.com/in/armaanshahanshah/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="win-btn px-4 py-2 text-[13.5px] font-semibold"
-          >
-            Open LinkedIn DM ↗
-          </a>
-          <a
-            href="https://x.com/MindString"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="win-btn px-4 py-2 text-[13.5px] font-semibold"
-          >
-            Open X (@MindString) ↗
-          </a>
+            <a
+              href="https://x.com/MindString"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="win-btn px-4 py-2.5 text-[14.5px] font-semibold"
+            >
+              Open X (@MindString) ↗
+            </a>
+          </div>
         </div>
       </div>
     </div>

@@ -70,31 +70,30 @@ export function Taskbar({
   const openWindows = windows.filter((w) => w.isOpen);
 
   return (
-    <footer className="win-raised fixed bottom-0 left-0 right-0 h-[56px] z-[900] flex items-center justify-between gap-3 px-2.5 py-1.5 border-t-2 border-[#fffefb]">
+    <footer className="win-raised fixed bottom-0 left-0 right-0 h-[56px] z-[900] flex items-center justify-between gap-3 px-3 py-1.5 border-t-2 border-[#1e1914]">
       {/* Left: Start + Pinned Utilities + Open Windows */}
       <div className="flex items-center gap-2.5 min-w-0 flex-1">
         <button
           id="start-button"
           type="button"
           onClick={onToggleStart}
-          className={`h-[40px] px-4 flex items-center gap-2 shrink-0 font-pixel text-[13px] tracking-wide ${
-            startOpen ? "win-btn-pressed text-[#113cb0]" : "win-btn"
+          className={`h-[40px] px-4 flex items-center gap-2 shrink-0 font-bold text-[14.5px] tracking-tight ${
+            startOpen ? "win-btn-primary" : "win-btn"
           }`}
         >
           <PixelIcon type="win-flag" size={22} />
           <span>Start</span>
         </button>
 
-        {/* Divider */}
-        <div className="hidden md:block h-7 w-[2px] border-l border-[#8a8072] border-r border-[#fffefb]" />
+        <div className="hidden md:block h-7 w-[1.5px] bg-[#c9bfb0]" />
 
         {/* Quick Launch Pinned Buttons */}
-        <div className="hidden lg:flex items-center gap-1.5 shrink-0">
+        <div className="hidden lg:flex items-center gap-2 shrink-0">
           <button
             type="button"
             title="Internet Explorer — Social Profiles"
             onClick={() => onQuickOpen("ie-browser")}
-            className="win-btn h-[38px] px-2.5 flex items-center gap-1.5 text-[13px] font-medium"
+            className="win-btn h-[38px] px-3 flex items-center gap-2 text-[14px] font-semibold"
           >
             <PixelIcon type="ie" size={20} />
             <span>Socials</span>
@@ -103,7 +102,7 @@ export function Taskbar({
             type="button"
             title="Wallpaper & Display Settings"
             onClick={() => onQuickOpen("display")}
-            className="win-btn h-[38px] px-2.5 flex items-center gap-1.5 text-[13px] font-medium"
+            className="win-btn h-[38px] px-3 flex items-center gap-2 text-[14px] font-semibold"
           >
             <PixelIcon type="display" size={20} />
             <span>Wallpaper</span>
@@ -112,14 +111,14 @@ export function Taskbar({
             type="button"
             title="MS-DOS Prompt"
             onClick={() => onQuickOpen("terminal")}
-            className="win-btn h-[38px] px-2.5 flex items-center gap-1.5 text-[13px] font-medium"
+            className="win-btn h-[38px] px-3 flex items-center gap-2 text-[14px] font-semibold"
           >
             <PixelIcon type="terminal" size={20} />
-            <span>CLI</span>
+            <span>Terminal</span>
           </button>
         </div>
 
-        <div className="h-7 w-[2px] border-l border-[#8a8072] border-r border-[#fffefb] shrink-0" />
+        <div className="h-7 w-[1.5px] bg-[#c9bfb0] shrink-0" />
 
         {/* Open Window Tabs */}
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar min-w-0 flex-1">
@@ -130,10 +129,10 @@ export function Taskbar({
                 key={win.id}
                 type="button"
                 onClick={() => onSelectWindow(win.id)}
-                className={`h-[38px] px-3 flex items-center gap-2 text-left min-w-[130px] max-w-[230px] shrink-0 text-[13px] truncate relative ${
+                className={`h-[38px] px-3.5 flex items-center gap-2 text-left min-w-[140px] max-w-[260px] shrink-0 text-[14px] truncate ${
                   focused
-                    ? "win-btn-pressed font-semibold text-[#113cb0] border-t-[3px] border-t-[#113cb0]"
-                    : "win-btn font-medium text-[#29221b]"
+                    ? "win-btn-primary font-semibold"
+                    : "win-btn font-semibold text-[#171310]"
                 }`}
               >
                 <PixelIcon type={iconMap[win.id]} size={18} className="shrink-0" />
@@ -144,8 +143,8 @@ export function Taskbar({
         </div>
       </div>
 
-      {/* Right: Spacious System Tray */}
-      <div className="win-sunken-soft h-[40px] px-3 flex items-center gap-3 shrink-0 text-[13px] font-mono-retro">
+      {/* Right: Clean System Tray */}
+      <div className="bg-[#fdfbf7] border-[1.5px] border-[#857b6e] h-[40px] px-3.5 flex items-center gap-3 shrink-0 text-[14px]">
         <button
           type="button"
           title={soundMuted ? "Unmute retro sounds" : "Mute retro sounds"}
@@ -160,10 +159,10 @@ export function Taskbar({
           type="button"
           title={crtEnabled ? "Turn off subtle CRT scanlines" : "Turn on subtle CRT scanlines"}
           onClick={onToggleCrt}
-          className={`hidden sm:inline-flex items-center px-2 py-0.5 text-[12px] font-semibold border transition-colors ${
+          className={`hidden sm:inline-flex items-center px-2 py-0.5 text-[12px] font-bold border transition-colors ${
             crtEnabled
-              ? "border-[#113cb0] bg-[#113cb0] text-[#fffefb]"
-              : "border-[#8a8072] bg-[#e6dfd2] text-[#5c5246]"
+              ? "border-[#103bb5] bg-[#103bb5] text-[#ffffff]"
+              : "border-[#9e9486] bg-[#f0eadf] text-[#52493f]"
           }`}
         >
           CRT
@@ -183,7 +182,7 @@ export function Taskbar({
           type="button"
           onClick={handleClockClick}
           title="San Francisco Time (PST) — click 5x for a surprise"
-          className="font-mono-retro text-[13px] font-semibold text-[#1e1812] pl-3 border-l border-[#c9bfb0] whitespace-nowrap"
+          className="font-mono-retro text-[13.5px] font-semibold text-[#171310] pl-3 border-l border-[#d3cabd] whitespace-nowrap"
         >
           {clock} SF
         </button>

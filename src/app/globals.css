@@ -5,46 +5,46 @@
   --font-ibm-plex-mono: "IBM Plex Mono";
   --font-silkscreen: "Silkscreen";
   --font-vt323: "VT323";
-  --win-bg: #e6dfd2;
-  --win-surface: #f0eadf;
-  --win-inset: #fdfbf6;
-  --win-border-light: #fffefb;
-  --win-border-mid: #c9bfb0;
-  --win-border-dark: #7d7365;
-  --win-border-deep: #29221b;
-  --win-text: #1e1812;
-  --win-muted: #5c5246;
-  --win-title-from: #113cb0;
-  --win-title-to: #2d6ff5;
-  --win-title-inactive-from: #8a8174;
-  --win-title-inactive-to: #a79e90;
-  --win-terra: #b85c38;
+  --win-bg: #ebe5da;
+  --win-surface: #f5f0e7;
+  --win-inset: #fffefb;
+  --win-border-light: #ffffff;
+  --win-border-mid: #d3cabd;
+  --win-border-dark: #857b6e;
+  --win-border-deep: #1e1914;
+  --win-text: #171310;
+  --win-muted: #52493f;
+  --win-title-from: #103bb5;
+  --win-title-to: #2968eb;
+  --win-title-inactive-from: #7e7569;
+  --win-title-inactive-to: #9c9285;
+  --win-terra: #b4532e;
   --win-acid: #c5ff4a;
   --win-cyan: #1fc7ff;
-  --win-selection: #1545c2;
+  --win-selection: #103bb5;
 }
 
-/* Custom crisp pixelated Windows 98 cursor */
 html,
 body {
   height: 100%;
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background-color: #d6cbb9;
+  background-color: #dcd2c1;
   color: var(--win-text);
-  font-family: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 16px;
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26' viewBox='0 0 20 24'%3E%3Cpath d='M1 1 L1 18 L5.5 14 L8.5 21 L11.5 19.6 L8.5 12.8 L14.5 12.8 Z' fill='%23fffdf8' stroke='%231b1611' stroke-width='1.5' stroke-linejoin='miter'/%3E%3C/svg%3E") 1 1, auto;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26' viewBox='0 0 20 24'%3E%3Cpath d='M1 1 L1 18 L5.5 14 L8.5 21 L11.5 19.6 L8.5 12.8 L14.5 12.8 Z' fill='%23ffffff' stroke='%23171310' stroke-width='1.5' stroke-linejoin='miter'/%3E%3C/svg%3E") 1 1, auto;
   user-select: none;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 a,
 button,
 [role="button"],
 .cursor-retro-pointer {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='26' viewBox='0 0 22 24'%3E%3Cpath d='M7 2 L7 11 L4.5 9.5 L2.5 11.5 L7.5 19 L16 19 L18 11 L15.5 9.5 L15.5 8 L13 7.5 L13 6.5 L10 6.5 L10 2 Z' fill='%23fffdf8' stroke='%231b1611' stroke-width='1.5' stroke-linejoin='miter'/%3E%3C/svg%3E") 7 2, pointer;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='26' viewBox='0 0 22 24'%3E%3Cpath d='M7 2 L7 11 L4.5 9.5 L2.5 11.5 L7.5 19 L16 19 L18 11 L15.5 9.5 L15.5 8 L13 7.5 L13 6.5 L10 6.5 L10 2 Z' fill='%23ffffff' stroke='%23171310' stroke-width='1.5' stroke-linejoin='miter'/%3E%3C/svg%3E") 7 2, pointer;
 }
 
 input,
@@ -65,85 +65,76 @@ textarea {
   font-family: var(--font-ibm-plex-mono), monospace;
 }
 
-/* Polished, tactile Win98 bevels scaled for modern Retina displays */
+/* Crisp, refined Neo-Win98 bevels — authentic feel without cluttered box noise */
 .win-raised {
   background-color: var(--win-bg);
   box-shadow:
     inset 1.5px 1.5px 0 var(--win-border-light),
-    inset -1.5px -1.5px 0 var(--win-border-dark),
-    0 1.5px 0 var(--win-border-deep),
-    1.5px 0 0 var(--win-border-deep),
-    1.5px 1.5px 0 var(--win-border-deep);
+    inset -1.5px -1.5px 0 var(--win-border-mid);
 }
 
 .win-window-frame {
   background-color: var(--win-bg);
   border: 2px solid var(--win-border-deep);
   box-shadow:
-    inset 2px 2px 0 var(--win-border-light),
-    inset -2px -2px 0 var(--win-border-dark),
-    8px 10px 0 rgba(35, 28, 20, 0.2),
-    0 20px 48px rgba(35, 28, 20, 0.24);
+    inset 1.5px 1.5px 0 var(--win-border-light),
+    inset -1.5px -1.5px 0 var(--win-border-dark),
+    8px 10px 0 rgba(23, 19, 16, 0.16),
+    0 24px 56px rgba(23, 19, 16, 0.22);
 }
 
 .win-sunken {
   background-color: var(--win-inset);
-  border: 1.5px solid var(--win-border-dark);
-  box-shadow:
-    inset 2px 2px 0 rgba(41, 34, 27, 0.14),
-    inset -1.5px -1.5px 0 var(--win-border-light);
+  border: 1.5px solid var(--win-border-mid);
+  box-shadow: inset 1.5px 1.5px 0 rgba(23, 19, 16, 0.08);
 }
 
 .win-sunken-soft {
   background-color: var(--win-surface);
   border: 1px solid var(--win-border-mid);
-  box-shadow:
-    inset 1px 1px 0 rgba(41, 34, 27, 0.12),
-    inset -1px -1px 0 var(--win-border-light);
 }
 
 .win-btn {
-  background-color: var(--win-surface);
+  background-color: #fdfbf7;
   color: var(--win-text);
   border: 1.5px solid var(--win-border-deep);
   box-shadow:
-    inset 1.5px 1.5px 0 var(--win-border-light),
-    inset -1.5px -1.5px 0 var(--win-border-dark),
-    2px 2px 0 rgba(35, 28, 20, 0.14);
-  transition: background-color 0.12s ease, transform 0.08s ease, box-shadow 0.12s ease;
+    inset 1.5px 1.5px 0 #ffffff,
+    inset -1.5px -1.5px 0 #cfc5b6,
+    2px 2px 0 rgba(23, 19, 16, 0.14);
+  transition: background-color 0.12s ease, transform 0.08s ease, box-shadow 0.12s ease, border-color 0.12s ease;
 }
 
 .win-btn:hover {
-  background-color: #f8f4ec;
+  background-color: #ffffff;
+  border-color: #103bb5;
   box-shadow:
-    inset 1.5px 1.5px 0 var(--win-border-light),
-    inset -1.5px -1.5px 0 var(--win-border-dark),
-    3px 3px 0 rgba(17, 60, 176, 0.22);
+    inset 1.5px 1.5px 0 #ffffff,
+    inset -1.5px -1.5px 0 #c5d5f8,
+    3px 3px 0 rgba(16, 59, 181, 0.2);
 }
 
 .win-btn:active,
 .win-btn-pressed {
-  background-color: #dcd3c4;
+  background-color: #e4ddd0;
   border: 1.5px solid var(--win-border-deep);
-  box-shadow:
-    inset 2px 2px 0 rgba(41, 34, 27, 0.28),
-    inset -1px -1px 0 var(--win-border-light);
+  box-shadow: inset 2px 2px 0 rgba(23, 19, 16, 0.2);
   transform: translate(1px, 1px);
 }
 
 .win-btn-primary {
-  background-color: #1442b8;
-  color: #fffefb;
-  border: 1.5px solid #16120e;
+  background-color: #103bb5;
+  color: #ffffff;
+  border: 1.5px solid #120f0c;
   box-shadow:
-    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.35),
-    inset -1.5px -1.5px 0 rgba(10, 24, 70, 0.55),
-    2px 2px 0 rgba(35, 28, 20, 0.22);
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.28),
+    inset -1.5px -1.5px 0 rgba(8, 22, 68, 0.5),
+    2px 2px 0 rgba(23, 19, 16, 0.2);
   transition: background-color 0.12s ease, transform 0.08s ease;
 }
 
 .win-btn-primary:hover {
-  background-color: #1e52d8;
+  background-color: #1a4cd6;
 }
 
 .win-btn-primary:active {
@@ -151,13 +142,13 @@ textarea {
 }
 
 .win-titlebar-active {
-  background: linear-gradient(90deg, var(--win-title-from) 0%, var(--win-title-to) 75%, #4a8eff 100%);
-  color: #fffefb;
+  background: linear-gradient(90deg, var(--win-title-from) 0%, var(--win-title-to) 75%, #4483f7 100%);
+  color: #ffffff;
 }
 
 .win-titlebar-inactive {
   background: linear-gradient(90deg, var(--win-title-inactive-from) 0%, var(--win-title-inactive-to) 100%);
-  color: #efe8dd;
+  color: #f3ede2;
 }
 
 /* Custom Wallpapers */
@@ -190,37 +181,33 @@ textarea {
     linear-gradient(155deg, #16306b 0%, #375792 42%, #c9a788 78%, #e4d4be 100%);
 }
 
-/* Subtle CRT scanline & warm tube overlay */
+/* Subtle optional CRT scanlines */
 .crt-overlay {
   pointer-events: none;
   background:
-    linear-gradient(
-      rgba(18, 16, 14, 0) 50%,
-      rgba(18, 16, 14, 0.035) 50%
-    ),
-    radial-gradient(circle at center, transparent 66%, rgba(32, 24, 16, 0.16) 100%);
+    linear-gradient(rgba(18, 16, 14, 0) 50%, rgba(18, 16, 14, 0.03) 50%),
+    radial-gradient(circle at center, transparent 68%, rgba(32, 24, 16, 0.14) 100%);
   background-size: 100% 3px, 100% 100%;
 }
 
-/* Retro chunky scrollbars */
+/* Clean retro scrollbars */
 .win-scroll::-webkit-scrollbar {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
 }
 
 .win-scroll::-webkit-scrollbar-track {
-  background: #eae3d6;
-  border-left: 1px solid #c9bfb0;
+  background: #f0eadf;
+  border-left: 1px solid #d3cabd;
 }
 
 .win-scroll::-webkit-scrollbar-thumb {
-  background: #d5ccbd;
-  border: 1.5px solid #29221b;
-  box-shadow: inset 1px 1px 0 #fffefb;
+  background: #cdc3b4;
+  border: 1.5px solid #1e1914;
 }
 
 .win-scroll::-webkit-scrollbar-thumb:hover {
-  background: #c7bdb0;
+  background: #bbb09f;
 }
 
 .selectable-text {
