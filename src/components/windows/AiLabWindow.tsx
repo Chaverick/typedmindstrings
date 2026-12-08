@@ -10,7 +10,7 @@ const ORACLE_QA = [
   },
   {
     q: "What excites you most about AI right now?",
-    a: "Local, calm, personal tools — like on-device awareness (Still Rhythm) and silent speech interfaces (Sub-vocalization) — plus the superpower of turning rough PM sketches into real working software in an afternoon.",
+    a: "Local, calm, personal tools — like on-device awareness (Still Rhythm & Still PWA) and silent speech interfaces (Sub-vocalization) — plus shipping real full-stack utilities like Corridor Flights in days instead of quarters.",
   },
   {
     q: "What's your motto when building?",
@@ -39,17 +39,17 @@ export function AiLabWindow() {
               </span>
             </div>
             <span className="font-mono-retro text-[12px] text-[#1fc7ff] border border-[#1fc7ff]/50 px-2.5 py-0.5">
-              ON-DEVICE · VIBE CODING · PROTOTYPES
+              ON-DEVICE · VIBE CODING · LIVE SHIPS
             </span>
           </div>
           <p className="text-[16px] text-[#e5ded2] leading-relaxed max-w-3xl">
-            Where Armaan tests half-crazy AI ideas by building them — from silent camera
-            lip-reading explorations to calm 100% on-device companions.
+            Where Armaan tests AI &amp; product ideas by shipping them — from 100% local MediaPipe
+            vision companions to full-stack Cloudflare Worker travel tools.
           </p>
         </div>
 
         {/* Experiments Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {AI_EXPERIMENTS.map((exp) => (
             <div
               key={exp.id}
@@ -62,7 +62,7 @@ export function AiLabWindow() {
                   </span>
                   <span
                     className={`font-pixel text-[10px] px-2.5 py-0.5 ${
-                      exp.status === "RUNNING"
+                      exp.status === "LIVE"
                         ? "bg-[#166534] text-[#ffffff]"
                         : exp.status === "R&D"
                         ? "bg-[#b4532e] text-[#ffffff]"
@@ -89,16 +89,28 @@ export function AiLabWindow() {
                     </span>
                   ))}
                 </div>
-                {exp.repoUrl && (
-                  <a
-                    href={exp.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="win-btn block text-center py-2 text-[14px] font-bold text-[#103bb5]"
-                  >
-                    Inspect Repo on GitHub ↗
-                  </a>
-                )}
+                <div className="flex flex-wrap gap-2">
+                  {exp.liveUrl && (
+                    <a
+                      href={exp.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="win-btn-primary flex-1 text-center py-2 px-3 text-[14px] font-semibold"
+                    >
+                      Open Live ↗
+                    </a>
+                  )}
+                  {exp.repoUrl && (
+                    <a
+                      href={exp.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="win-btn flex-1 text-center py-2 px-3 text-[14px] font-bold text-[#103bb5]"
+                    >
+                      GitHub ↗
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
           ))}

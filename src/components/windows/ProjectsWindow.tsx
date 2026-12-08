@@ -8,9 +8,13 @@ export function ProjectsWindow() {
   const [selectedId, setSelectedId] = useState(PROJECTS[0].id);
   const [filter, setFilter] = useState<string>("All");
 
-  const categories = ["All", "AI & Tools", "Web OS", "Browser Ext"];
+  const categories = ["All", "Live Apps", "AI & Vision", "Web & Tools", "Archive"];
   const visible =
-    filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+    filter === "All"
+      ? PROJECTS
+      : filter === "Live Apps"
+      ? PROJECTS.filter((p) => p.status === "LIVE")
+      : PROJECTS.filter((p) => p.category === filter);
   const selected = visible.find((p) => p.id === selectedId) ?? visible[0] ?? PROJECTS[0];
 
   return (
@@ -52,12 +56,25 @@ export function ProjectsWindow() {
                 }`}
               >
                 <PixelIcon
-                  type={proj.category === "AI & Tools" ? "ai-lab" : "folder"}
+                  type={proj.category === "AI & Vision" ? "ai-lab" : "folder"}
                   size={34}
                   className="shrink-0"
                 />
                 <div className="min-w-0 flex-1">
-                  <div className="text-[15.5px] font-bold truncate">{proj.title}</div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[15.5px] font-bold truncate">{proj.title}</span>
+                    {proj.status === "LIVE" && (
+                      <span
+                        className={`text-[10.5px] font-mono-retro font-bold px-1.5 py-0.5 shrink-0 ${
+                          active
+                            ? "bg-[#c5ff4a] text-[#171310]"
+                            : "bg-[#166534] text-[#ffffff]"
+                        }`}
+                      >
+                        LIVE
+                      </span>
+                    )}
+                  </div>
                   <div
                     className={`font-mono-retro text-[12px] truncate mt-0.5 ${
                       active ? "text-[#d5e5ff]" : "text-[#52493f]"
@@ -83,12 +100,38 @@ export function ProjectsWindow() {
                   {selected.title}
                 </h2>
               </div>
-              <span className="font-pixel text-[11px] px-3 py-1 bg-[#171310] text-[#c5ff4a]">
+              <span
+                className={`font-pixel text-[11px] px-3 py-1 ${
+                  selected.status === "LIVE"
+                    ? "bg-[#166534] text-[#ffffff]"
+                    : "bg-[#171310] text-[#c5ff4a]"
+                }`}
+              >
                 {selected.status}
               </span>
             </div>
 
             <p className="text-[17px] leading-[1.7] text-[#241e19]">{selected.summary}</p>
+
+            {/* Key Highlights */}
+            {selected.highlights.length > 0 && (
+              <div className="space-y-2.5">
+                <div className="text-[12.5px] uppercase tracking-wider text-[#52493f] font-bold">
+                  What It Does
+                </div>
+                <ul className="space-y-2">
+                  {selected.highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="text-[15.5px] leading-relaxed text-[#241e19] flex items-start gap-2.5"
+                    >
+                      <span className="text-[#103bb5] font-bold mt-0.5">▸</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <div className="bg-[#f5f0e7] border-l-4 border-[#b4532e] p-4 space-y-1">
               <div className="text-[12.5px] uppercase tracking-wider text-[#b4532e] font-bold">
@@ -117,19 +160,33 @@ export function ProjectsWindow() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#e5ded2]">
-            <span className="font-mono-retro text-[12.5px] text-[#52493f]">
-              Editable in src/data/projects.ts
+            <div className="flex flex-wrap items-center gap-3">
+              {selected.liveUrl && (
+                <a
+                  href={selected.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="win-btn-primary px-5 py-2.5 text-[15px] font-semibold"
+                >
+                  🚀 Open Live App ↗
+                </a>
+              )}
+              {selected.repoUrl && (
+                <a
+                  href={selected.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${
+                    selected.liveUrl ? "win-btn" : "win-btn-primary"
+                  } px-5 py-2.5 text-[15px] font-semibold`}
+                >
+                  View on GitHub ↗
+                </a>
+              )}
+            </div>
+            <span className="font-mono-retro text-[12px] text-[#52493f]">
+              {visible.length} items shown
             </span>
-            {selected.repoUrl && (
-              <a
-                href={selected.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="win-btn-primary px-5 py-2.5 text-[15px] font-semibold"
-              >
-                View Repository on GitHub ↗
-              </a>
-            )}
           </div>
         </div>
       </div>

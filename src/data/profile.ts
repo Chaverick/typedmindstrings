@@ -123,8 +123,8 @@ export const SOCIAL_PROFILES: SocialProfile[] = [
     vibe: "Where ideas stop being slides and start compiling.",
     accent: "#24292E",
     highlights: [
-      "Still-Rhythm — 100% on-device calm awareness & posture companion",
-      "Sub-vocalization — silent voice / camera lip-reading exploration",
+      "Corridor — calm country-to-city live Google Flights search (Next.js + Cloudflare Worker)",
+      "Still Rhythm & Still PWA — 100% on-device calm awareness companions using local MediaPipe",
       "typedmindstrings — this very Windows 98 personal OS",
     ],
   },
