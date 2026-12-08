@@ -45,6 +45,14 @@ export default function RootLayout({
           `}
         </Script>
         {children}
+        <Script
+          src="https://chaverick.github.io/Select2Feedback/select2feedback.iife.js"
+          data-project="typedmindstrings"
+          data-api="https://select2feedback-api.armaan-shahanshah.workers.dev"
+          data-theme="auto"
+          data-categories="clarity:Typo / Clarity,idea:Thought / Idea,ux:Design / UX,bug:Bug"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
